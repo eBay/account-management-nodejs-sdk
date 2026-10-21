@@ -101,12 +101,12 @@ export class AccountV1Client extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getCustomPolicies({
         client: this.client,
         throwOnError: true,
         query,
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -116,12 +116,12 @@ export class AccountV1Client extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       createCustomPolicy({
         client: this.client,
         throwOnError: true,
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
     );
   }
@@ -131,12 +131,12 @@ export class AccountV1Client extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getCustomPolicy({
         client: this.client,
         throwOnError: true,
         path: { custom_policy_id: customPolicyId },
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -147,13 +147,13 @@ export class AccountV1Client extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       updateCustomPolicy({
         client: this.client,
         throwOnError: true,
         path: { custom_policy_id: customPolicyId },
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
     );
   }
@@ -163,12 +163,12 @@ export class AccountV1Client extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       createFulfillmentPolicy({
         client: this.client,
         throwOnError: true,
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
     );
   }
@@ -178,12 +178,12 @@ export class AccountV1Client extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getFulfillmentPolicy({
         client: this.client,
         throwOnError: true,
         path: { fulfillmentPolicyId },
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -194,13 +194,13 @@ export class AccountV1Client extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       updateFulfillmentPolicy({
         client: this.client,
         throwOnError: true,
         path: { fulfillmentPolicyId },
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
     );
   }
@@ -210,12 +210,12 @@ export class AccountV1Client extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       deleteFulfillmentPolicy({
         client: this.client,
         throwOnError: true,
         path: { fulfillmentPolicyId },
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -226,12 +226,12 @@ export class AccountV1Client extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getFulfillmentPolicies({
         client: this.client,
         throwOnError: true,
         query,
-        headers: { ...this.headers(requestOptions), ...(contentLanguage === undefined ? {} : { "Content-Language": contentLanguage }) },
+        headers: { ...this.headers(accessToken, requestOptions), ...(contentLanguage === undefined ? {} : { "Content-Language": contentLanguage }) },
       })
     );
   }
@@ -242,12 +242,12 @@ export class AccountV1Client extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getFulfillmentPolicyByName({
         client: this.client,
         throwOnError: true,
         query,
-        headers: { ...this.headers(requestOptions), ...(contentLanguage === undefined ? {} : { "Content-Language": contentLanguage }) },
+        headers: { ...this.headers(accessToken, requestOptions), ...(contentLanguage === undefined ? {} : { "Content-Language": contentLanguage }) },
       })
     );
   }
@@ -258,12 +258,12 @@ export class AccountV1Client extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getPaymentPolicies({
         client: this.client,
         throwOnError: true,
         query,
-        headers: { ...this.headers(requestOptions), ...(contentLanguage === undefined ? {} : { "Content-Language": contentLanguage }) },
+        headers: { ...this.headers(accessToken, requestOptions), ...(contentLanguage === undefined ? {} : { "Content-Language": contentLanguage }) },
       })
     );
   }
@@ -273,12 +273,12 @@ export class AccountV1Client extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       createPaymentPolicy({
         client: this.client,
         throwOnError: true,
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
     );
   }
@@ -288,12 +288,12 @@ export class AccountV1Client extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getPaymentPolicy({
         client: this.client,
         throwOnError: true,
         path: { payment_policy_id: paymentPolicyId },
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -304,13 +304,13 @@ export class AccountV1Client extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       updatePaymentPolicy({
         client: this.client,
         throwOnError: true,
         path: { payment_policy_id: paymentPolicyId },
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
     );
   }
@@ -320,12 +320,12 @@ export class AccountV1Client extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       deletePaymentPolicy({
         client: this.client,
         throwOnError: true,
         path: { payment_policy_id: paymentPolicyId },
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -336,12 +336,12 @@ export class AccountV1Client extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getPaymentPolicyByName({
         client: this.client,
         throwOnError: true,
         query,
-        headers: { ...this.headers(requestOptions), ...(contentLanguage === undefined ? {} : { "Content-Language": contentLanguage }) },
+        headers: { ...this.headers(accessToken, requestOptions), ...(contentLanguage === undefined ? {} : { "Content-Language": contentLanguage }) },
       })
     );
   }
@@ -352,12 +352,12 @@ export class AccountV1Client extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getPaymentsProgram({
         client: this.client,
         throwOnError: true,
         path: { marketplace_id: marketplaceId, payments_program_type: paymentsProgramType },
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -368,12 +368,12 @@ export class AccountV1Client extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getPaymentsProgramOnboarding({
         client: this.client,
         throwOnError: true,
         path: { marketplace_id: marketplaceId, payments_program_type: paymentsProgramType },
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -382,11 +382,11 @@ export class AccountV1Client extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getPrivileges({
         client: this.client,
         throwOnError: true,
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -395,11 +395,11 @@ export class AccountV1Client extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getOptedInPrograms({
         client: this.client,
         throwOnError: true,
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -409,12 +409,12 @@ export class AccountV1Client extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       optInToProgram({
         client: this.client,
         throwOnError: true,
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
     );
   }
@@ -424,12 +424,12 @@ export class AccountV1Client extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       optOutOfProgram({
         client: this.client,
         throwOnError: true,
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
     );
   }
@@ -439,12 +439,12 @@ export class AccountV1Client extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getRateTables({
         client: this.client,
         throwOnError: true,
         query,
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -455,12 +455,12 @@ export class AccountV1Client extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getReturnPolicies({
         client: this.client,
         throwOnError: true,
         query,
-        headers: { ...this.headers(requestOptions), ...(contentLanguage === undefined ? {} : { "Content-Language": contentLanguage }) },
+        headers: { ...this.headers(accessToken, requestOptions), ...(contentLanguage === undefined ? {} : { "Content-Language": contentLanguage }) },
       })
     );
   }
@@ -470,12 +470,12 @@ export class AccountV1Client extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       createReturnPolicy({
         client: this.client,
         throwOnError: true,
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
     );
   }
@@ -485,12 +485,12 @@ export class AccountV1Client extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getReturnPolicy({
         client: this.client,
         throwOnError: true,
         path: { return_policy_id: returnPolicyId },
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -501,13 +501,13 @@ export class AccountV1Client extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       updateReturnPolicy({
         client: this.client,
         throwOnError: true,
         path: { return_policy_id: returnPolicyId },
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
     );
   }
@@ -517,12 +517,12 @@ export class AccountV1Client extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       deleteReturnPolicy({
         client: this.client,
         throwOnError: true,
         path: { return_policy_id: returnPolicyId },
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -533,12 +533,12 @@ export class AccountV1Client extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getReturnPolicyByName({
         client: this.client,
         throwOnError: true,
         query,
-        headers: { ...this.headers(requestOptions), ...(contentLanguage === undefined ? {} : { "Content-Language": contentLanguage }) },
+        headers: { ...this.headers(accessToken, requestOptions), ...(contentLanguage === undefined ? {} : { "Content-Language": contentLanguage }) },
       })
     );
   }
@@ -548,12 +548,12 @@ export class AccountV1Client extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       bulkCreateOrReplaceSalesTax({
         client: this.client,
         throwOnError: true,
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
     );
   }
@@ -564,12 +564,12 @@ export class AccountV1Client extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getSalesTax({
         client: this.client,
         throwOnError: true,
         path: { countryCode, jurisdictionId },
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -581,13 +581,13 @@ export class AccountV1Client extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       createOrReplaceSalesTax({
         client: this.client,
         throwOnError: true,
         path: { countryCode, jurisdictionId },
         body,
-        headers: { ...this.headers(requestOptions), "Content-Type": "application/json" },
+        headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
     );
   }
@@ -598,12 +598,12 @@ export class AccountV1Client extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       deleteSalesTax({
         client: this.client,
         throwOnError: true,
         path: { countryCode, jurisdictionId },
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -613,12 +613,12 @@ export class AccountV1Client extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getSalesTaxes({
         client: this.client,
         throwOnError: true,
         query,
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -628,12 +628,12 @@ export class AccountV1Client extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getSubscription({
         client: this.client,
         throwOnError: true,
         query,
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -642,11 +642,11 @@ export class AccountV1Client extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getKyc({
         client: this.client,
         throwOnError: true,
-        headers: this.headers(requestOptions),
+        headers: this.headers(accessToken, requestOptions),
       })
     );
   }
@@ -657,12 +657,12 @@ export class AccountV1Client extends GeneratedRestClient {
     accessToken?: string,
     requestOptions?: RequestOptions
   ) {
-    return this.run(accessToken, () =>
+    return this.run(() =>
       getAdvertisingEligibility({
         client: this.client,
         throwOnError: true,
         query,
-        headers: { ...this.headers(requestOptions), "X-EBAY-C-MARKETPLACE-ID": xEbayCMarketplaceId },
+        headers: { ...this.headers(accessToken, requestOptions), "X-EBAY-C-MARKETPLACE-ID": xEbayCMarketplaceId },
       })
     );
   }
