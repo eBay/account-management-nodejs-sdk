@@ -17,6 +17,11 @@ import type { KiotaAuthProvider } from "../../configuration/kiotaAuthProvider.js
 import type { RequestOptions } from "../../configuration/requestOptions.js";
 import type { AccountManagementConfiguration } from "../../configuration/accountManagementConfiguration.js";
 import {
+  createClient as createHeyApiClient,
+  createConfig as createHeyApiConfig,
+  type Client as HeyApiClient,
+} from "../../generated/finances/client/index.js";
+import {
   getOrderEarnings,
   getOrderEarningsById,
   getOrderEarningsSummary,
@@ -42,9 +47,10 @@ import {
 } from "../../generated/finances/index.js";
 
 /** Typed finances REST wrapper. One method per operationId over the generated hey-api client. */
-export class FinancesClient extends GeneratedRestClient {
+export class FinancesClient extends GeneratedRestClient<HeyApiClient> {
   constructor(config: AccountManagementConfiguration, auth: KiotaAuthProvider) {
-    super(config.financesBaseUrl ?? "https://apiz.ebay.com/sell/finances/v1", auth, config);
+    const baseUrl = config.financesBaseUrl ?? "https://apiz.ebay.com/sell/finances/v1";
+    super(createHeyApiClient(createHeyApiConfig({ baseUrl })), auth, config);
   }
 
   async getOrderEarnings(

@@ -17,6 +17,11 @@ import type { KiotaAuthProvider } from "../../configuration/kiotaAuthProvider.js
 import type { RequestOptions } from "../../configuration/requestOptions.js";
 import type { AccountManagementConfiguration } from "../../configuration/accountManagementConfiguration.js";
 import {
+  createClient as createHeyApiClient,
+  createConfig as createHeyApiConfig,
+  type Client as HeyApiClient,
+} from "../../generated/account-v2/client/index.js";
+import {
   getRateTable,
   updateShippingCost,
   getPayoutSettings,
@@ -47,9 +52,10 @@ import {
 } from "../../generated/account-v2/index.js";
 
 /** Typed account-v2 REST wrapper. One method per operationId over the generated hey-api client. */
-export class AccountV2Client extends GeneratedRestClient {
+export class AccountV2Client extends GeneratedRestClient<HeyApiClient> {
   constructor(config: AccountManagementConfiguration, auth: KiotaAuthProvider) {
-    super(config.accountV2BaseUrl ?? "https://api.ebay.com/sell/account/v2", auth, config);
+    const baseUrl = config.accountV2BaseUrl ?? "https://api.ebay.com/sell/account/v2";
+    super(createHeyApiClient(createHeyApiConfig({ baseUrl })), auth, config);
   }
 
   async getRateTable(
