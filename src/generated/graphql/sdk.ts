@@ -19,20 +19,21 @@ export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' |
 import { GraphQLClient, type RequestOptions } from 'graphql-request';
 import { gql } from 'graphql-tag';
 type GraphQLClientRequestHeaders = RequestOptions['requestHeaders'];
-/** The base request type for the **addToWatchList** mutation. This container specifies the items to be added to a user's Watchlist. */
+/** The base request type for the **addToWatchList** mutation. This type specifies the items to be added to a user's Watchlist. */
 export type AddToWatchListInput = {
   /**
    * An array of items to be added to the user's Watchlist.
-   * **Note:** This array must contain at least one item.
+   *
+   * **Note**: This array must contain at least one item.
    */
   itemsToAdd: Array<WatchListEntryToAdd>;
 };
 
-/** Status representing the buyer's bidding status for the given auction listing. */
+/** This enumerated type provides values for the status representing the buyer's bidding status for the given auction listing. */
 export type BidStatus =
-  /** The buyer has been outbid by another bid in this auction listing. */
+  /** This value indicates that the buyer has been outbid by another bid in this auction listing. */
   | 'OUTBID'
-  /** The buyer has the winning bid in this auction listing. */
+  /** This value indicates that the buyer has the leading/winning bid in this auction listing. */
   | 'WINNING';
 
 /** Filters to refine and display a user's bidding activity history. */
@@ -40,7 +41,7 @@ export type BiddingActivityFilter = {
   /**
    * When used in conjunction with `activeBefore`, the **userBiddingActivity** query returns a list of items for which the user has placed bid that have end dates **on or after** this timestamp.
    *
-   * **Note:** If `activeAfter` is not defined, it defaults to the 90 days before the current date.
+   * **Note**: If `activeAfter` is not defined, it defaults to the 90 days before the current date.
    *
    * If both `activeAfter` and `activeBefore` are omitted, by default the query will return a list of items for which the user has placed a bid within the prior 90-day period that ends when the query is issued.
    *
@@ -50,7 +51,7 @@ export type BiddingActivityFilter = {
   /**
    * When used in conjunction with `activeAfter`, the **userBiddingActivity** query returns a list of items for which the user has placed bid that have end dates **on or before** this timestamp.
    *
-   * **Note:** If `activeBefore` is not defined, it defaults to the current date.
+   * **Note**: If `activeBefore` is not defined, it defaults to the current date.
    *
    * If both `activeAfter` and `activeBefore` are omitted, by default the query will return a list of items for which the user has placed a bid within the prior 90-day period that ends when the query is issued.
    *
@@ -67,496 +68,496 @@ export type BiddingActivityFilter = {
   paginationInput?: PageInfoInput | null | undefined;
 };
 
-/** This enumerated type provides supported ISO 3166-1 alpha-2 country codes. */
+/** This enumerated type contains a list of ISO 3166 standard two-letter codes that represent countries around the world. */
 export type CountryAlpha2Code =
-  /** Andorra */
+  /** Andorra. */
   | 'AD'
-  /** United Arab Emirates */
+  /** United Arab Emirates. */
   | 'AE'
-  /** Afghanistan */
+  /** Afghanistan. */
   | 'AF'
-  /** Antigua and Barbuda */
+  /** Antigua and Barbuda. */
   | 'AG'
-  /** Anguilla */
+  /** Anguilla. */
   | 'AI'
-  /** Albania */
+  /** Albania. */
   | 'AL'
-  /** Armenia */
+  /** Armenia. */
   | 'AM'
-  /** Angola */
+  /** Angola. */
   | 'AO'
-  /** Antarctica */
+  /** Antarctica. */
   | 'AQ'
-  /** Argentina */
+  /** Argentina. */
   | 'AR'
-  /** American Samoa */
+  /** American Samoa. */
   | 'AS'
-  /** Austria */
+  /** Austria. */
   | 'AT'
-  /** Australia */
+  /** Australia. */
   | 'AU'
-  /** Aruba */
+  /** Aruba. */
   | 'AW'
-  /** Aland Islands */
+  /** Aland Islands. */
   | 'AX'
-  /** Azerbaijan */
+  /** Azerbaijan. */
   | 'AZ'
-  /** Bosnia and Herzegovina */
+  /** Bosnia and Herzegovina. */
   | 'BA'
-  /** Barbados */
+  /** Barbados. */
   | 'BB'
-  /** Bangladesh */
+  /** Bangladesh. */
   | 'BD'
-  /** Belgium */
+  /** Belgium. */
   | 'BE'
-  /** Burkina Faso */
+  /** Burkina Faso. */
   | 'BF'
-  /** Bulgaria */
+  /** Bulgaria. */
   | 'BG'
-  /** Bahrain */
+  /** Bahrain. */
   | 'BH'
-  /** Burundi */
+  /** Burundi. */
   | 'BI'
-  /** Benin */
+  /** Benin. */
   | 'BJ'
-  /** Saint Barthélemy */
+  /** Burundi. */
   | 'BL'
-  /** Bermuda */
+  /** Bermuda. */
   | 'BM'
-  /** Brunei Darussalam */
+  /** Brunei Darussalam. */
   | 'BN'
-  /** Bolivia */
+  /** Bolivia. */
   | 'BO'
-  /** Bonaire, Sint Eustatius and Saba */
+  /** Bonaire, Sint Eustatius and Saba. */
   | 'BQ'
-  /** Brazil */
+  /** Brazil. */
   | 'BR'
-  /** Bahamas */
+  /** Bahamas. */
   | 'BS'
-  /** Bhutan */
+  /** Bhutan. */
   | 'BT'
-  /** Bouvet Island */
+  /** Bouvet Island. */
   | 'BV'
-  /** Botswana */
+  /** Botswana. */
   | 'BW'
-  /** Belarus */
+  /** Belarus. */
   | 'BY'
-  /** Belize */
+  /** Belize. */
   | 'BZ'
-  /** Canada */
+  /** Canada. */
   | 'CA'
-  /** Cocos (Keeling) Islands */
+  /** Cocos (Keeling) Islands. */
   | 'CC'
-  /** Congo, Democratic Republic of the (formerly Zaire) */
+  /** Congo, The Democratic Republic of the. */
   | 'CD'
-  /** Central African Republic */
+  /** Central African Republic. */
   | 'CF'
-  /** Congo, Republic of the */
+  /** Congo. */
   | 'CG'
-  /** Switzerland */
+  /** Switzerland. */
   | 'CH'
-  /** Côte d'Ivoire */
+  /** Cote d'Ivoire. */
   | 'CI'
-  /** Cook Islands */
+  /** Cook Islands. */
   | 'CK'
-  /** Chile */
+  /** Chile. */
   | 'CL'
-  /** Cameroon */
+  /** Cameroon. */
   | 'CM'
-  /** China */
+  /** China. */
   | 'CN'
-  /** Colombia */
+  /** Colombia. */
   | 'CO'
-  /** Costa Rica */
+  /** Costa Rica. */
   | 'CR'
-  /** Cabo Verde */
+  /** Cape Verde. */
   | 'CV'
-  /** Curaçao */
+  /** Curaçao. */
   | 'CW'
-  /** Christmas Island */
+  /** Christmas Island. */
   | 'CX'
-  /** Cyprus */
+  /** Cyprus. */
   | 'CY'
-  /** Czechia */
+  /** Czech Republic. */
   | 'CZ'
-  /** Germany */
+  /** Germany. */
   | 'DE'
-  /** Djibouti */
+  /** Djibouti. */
   | 'DJ'
-  /** Denmark */
+  /** Denmark. */
   | 'DK'
-  /** Dominica */
+  /** Dominica. */
   | 'DM'
-  /** Dominican Republic */
+  /** Dominican Republic. */
   | 'DO'
-  /** Algeria */
+  /** Algeria. */
   | 'DZ'
-  /** Ecuador */
+  /** Ecuador. */
   | 'EC'
-  /** Estonia */
+  /** Estonia. */
   | 'EE'
-  /** Egypt */
+  /** Egypt. */
   | 'EG'
-  /** Western Sahara */
+  /** Western Sahara. */
   | 'EH'
-  /** Eritrea */
+  /** Eritrea. */
   | 'ER'
-  /** Spain */
+  /** Spain. */
   | 'ES'
-  /** Ethiopia */
+  /** Ethiopia. */
   | 'ET'
-  /** Finland */
+  /** Finland. */
   | 'FI'
-  /** Fiji */
+  /** Fiji. */
   | 'FJ'
-  /** Falkland Islands (Islas Malvinas) */
+  /** Falkland Islands (Malvinas). */
   | 'FK'
-  /** Micronesia */
+  /** Federated States of Micronesia. */
   | 'FM'
-  /** Faroe Islands */
+  /** Faroe Islands. */
   | 'FO'
-  /** France */
+  /** France. */
   | 'FR'
-  /** Gabon */
+  /** Gabon. */
   | 'GA'
-  /** United Kingdom */
+  /** United Kingdom. */
   | 'GB'
-  /** Grenada */
+  /** Grenada. */
   | 'GD'
-  /** Georgia */
+  /** Georgia. */
   | 'GE'
-  /** French Guiana */
+  /** French Guiana. */
   | 'GF'
-  /** Guernsey */
+  /** Guernsey. */
   | 'GG'
-  /** Ghana */
+  /** Ghana. */
   | 'GH'
-  /** Gibraltar */
+  /** Gibraltar. */
   | 'GI'
-  /** Greenland */
+  /** Greenland. */
   | 'GL'
-  /** Gambia */
+  /** Gambia. */
   | 'GM'
-  /** Guinea */
+  /** Guinea. */
   | 'GN'
-  /** Guadeloupe */
+  /** Guadeloupe. */
   | 'GP'
-  /** Equatorial Guinea */
+  /** Equatorial Guinea. */
   | 'GQ'
-  /** Greece */
+  /** Greece. */
   | 'GR'
-  /** South Georgia and the South Sandwich Islands */
+  /** South Georgia and the South Sandwich Islands. */
   | 'GS'
-  /** Guatemala */
+  /** Guatemala. */
   | 'GT'
-  /** Guam */
+  /** Guam. */
   | 'GU'
-  /** Guinea-Bissau */
+  /** Guinea-Bissau. */
   | 'GW'
-  /** Guyana */
+  /** Guyana. */
   | 'GY'
-  /** Hong Kong */
+  /** Hong Kong. */
   | 'HK'
-  /** Heard Island and McDonald Islands */
+  /** Heard Island and McDonald Islands. */
   | 'HM'
-  /** Honduras */
+  /** Honduras. */
   | 'HN'
-  /** Croatia */
+  /** Croatia. */
   | 'HR'
-  /** Haiti */
+  /** Haiti. */
   | 'HT'
-  /** Hungary */
+  /** Hungary. */
   | 'HU'
-  /** Indonesia */
+  /** Indonesia. */
   | 'ID'
-  /** Ireland */
+  /** Ireland. */
   | 'IE'
-  /** Israel */
+  /** Israel. */
   | 'IL'
-  /** Isle of Man */
+  /** Isle of Man. */
   | 'IM'
-  /** India */
+  /** India. */
   | 'IN'
-  /** British Indian Ocean Territory */
+  /** British Indian Ocean Territory. */
   | 'IO'
-  /** Iraq */
+  /** Iraq. */
   | 'IQ'
-  /** Iceland */
+  /** Iceland. */
   | 'IS'
-  /** Italy */
+  /** Italy. */
   | 'IT'
-  /** Jersey */
+  /** Jersey. */
   | 'JE'
-  /** Jamaica */
+  /** Jamaica. */
   | 'JM'
-  /** Jordan */
+  /** Jordan. */
   | 'JO'
-  /** Japan */
+  /** Japan. */
   | 'JP'
-  /** Kenya */
+  /** Kenya. */
   | 'KE'
-  /** Kyrgyzstan */
+  /** Kyrgyzstan. */
   | 'KG'
-  /** Cambodia */
+  /** Cambodia. */
   | 'KH'
-  /** Kiribati */
+  /** Kiribati. */
   | 'KI'
-  /** Comoros */
+  /** Comoros. */
   | 'KM'
-  /** Saint Kitts and Nevis */
+  /** Saint Kitts and Nevis. */
   | 'KN'
-  /** South Korea */
+  /** Republic of Korea. */
   | 'KR'
-  /** Kuwait */
+  /** Kuwait. */
   | 'KW'
-  /** Cayman Islands */
+  /** Cayman Islands. */
   | 'KY'
-  /** Kazakhstan */
+  /** Kazakhstan. */
   | 'KZ'
-  /** Laos */
+  /** Lao People's Democratic Republic. */
   | 'LA'
-  /** Lebanon */
+  /** Lebanon. */
   | 'LB'
-  /** Saint Lucia */
+  /** Saint Lucia. */
   | 'LC'
-  /** Liechtenstein */
+  /** Liechtenstein. */
   | 'LI'
-  /** Sri Lanka */
+  /** Sri Lanka. */
   | 'LK'
-  /** Liberia */
+  /** Liberia. */
   | 'LR'
-  /** Lesotho */
+  /** Lesotho. */
   | 'LS'
-  /** Lithuania */
+  /** Lithuania. */
   | 'LT'
-  /** Luxembourg */
+  /** Luxembourg. */
   | 'LU'
-  /** Latvia */
+  /** Latvia. */
   | 'LV'
-  /** Libya */
+  /** Libyan Arab Jamahiriya. */
   | 'LY'
-  /** Morocco */
+  /** Morocco. */
   | 'MA'
-  /** Monaco */
+  /** Monaco. */
   | 'MC'
-  /** Moldova */
+  /** Republic of Moldova. */
   | 'MD'
-  /** Montenegro */
+  /** Montenegro. */
   | 'ME'
-  /** Saint Martin (French part) */
+  /** SAINT MARTIN */
   | 'MF'
-  /** Madagascar */
+  /** Madagascar. */
   | 'MG'
-  /** Marshall Islands */
+  /** Marshall Islands. */
   | 'MH'
-  /** North Macedonia */
+  /** The Former Yugoslav Republic of Macedonia. */
   | 'MK'
-  /** Mali */
+  /** Mali. */
   | 'ML'
-  /** Myanmar */
+  /** Myanmar. */
   | 'MM'
-  /** Mongolia */
+  /** Mongolia. */
   | 'MN'
-  /** Macao */
+  /** Macao. */
   | 'MO'
-  /** Northern Mariana Islands */
+  /** Northern Mariana Islands. */
   | 'MP'
-  /** Martinique */
+  /** Martinique. */
   | 'MQ'
-  /** Mauritania */
+  /** Mauritania. */
   | 'MR'
-  /** Montserrat */
+  /** Montserrat. */
   | 'MS'
-  /** Malta */
+  /** Malta. */
   | 'MT'
-  /** Mauritius */
+  /** Mauritius. */
   | 'MU'
-  /** Maldives */
+  /** Maldives. */
   | 'MV'
-  /** Malawi */
+  /** Malawi. */
   | 'MW'
-  /** Mexico */
+  /** Mexico. */
   | 'MX'
-  /** Malaysia */
+  /** Malaysia. */
   | 'MY'
-  /** Mozambique */
+  /** Mozambique. */
   | 'MZ'
-  /** Namibia */
+  /** Namibia. */
   | 'NA'
-  /** New Caledonia */
+  /** New Caledonia. */
   | 'NC'
-  /** Niger */
+  /** Niger. */
   | 'NE'
-  /** Norfolk Island */
+  /** Norfolk Island. */
   | 'NF'
-  /** Nigeria */
+  /** Nigeria. */
   | 'NG'
-  /** Nicaragua */
+  /** Nicaragua. */
   | 'NI'
-  /** Netherlands */
+  /** Netherlands. */
   | 'NL'
-  /** Norway */
+  /** Norway. */
   | 'NO'
-  /** Nepal */
+  /** Nepal. */
   | 'NP'
-  /** Nauru */
+  /** Nauru. */
   | 'NR'
-  /** Niue */
+  /** Niue. */
   | 'NU'
-  /** New Zealand */
+  /** New Zealand. */
   | 'NZ'
-  /** Oman */
+  /** Oman. */
   | 'OM'
-  /** Panama */
+  /** Panama. */
   | 'PA'
-  /** Peru */
+  /** Peru. */
   | 'PE'
-  /** French Polynesia */
+  /** French Polynesia. Includes Tahiti. */
   | 'PF'
-  /** Papua New Guinea */
+  /** Papua New Guinea. */
   | 'PG'
-  /** Philippines */
+  /** Philippines. */
   | 'PH'
-  /** Pakistan */
+  /** Pakistan. */
   | 'PK'
-  /** Poland */
+  /** Poland. */
   | 'PL'
-  /** Saint Pierre and Miquelon */
+  /** Saint Pierre and Miquelon. */
   | 'PM'
-  /** Pitcairn Islands */
+  /** Pitcairn. */
   | 'PN'
-  /** Puerto Rico */
+  /** Puerto Rico. */
   | 'PR'
-  /** Palestine, State of */
+  /** Palestinian territory, Occupied. */
   | 'PS'
-  /** Portugal */
+  /** Portugal. */
   | 'PT'
-  /** Palau */
+  /** Palau. */
   | 'PW'
-  /** Paraguay */
+  /** Paraguay. */
   | 'PY'
-  /** Qatar */
+  /** Qatar. */
   | 'QA'
-  /** Réunion */
+  /** Reunion. */
   | 'RE'
-  /** Romania */
+  /** Romania. */
   | 'RO'
-  /** Serbia */
+  /** Serbia. */
   | 'RS'
-  /** Russian Federation */
+  /** Russian Federation. */
   | 'RU'
-  /** Rwanda */
+  /** Rwanda. */
   | 'RW'
-  /** Saudi Arabia */
+  /** Saudi Arabia. */
   | 'SA'
-  /** Solomon Islands */
+  /** Solomon Islands. */
   | 'SB'
-  /** Seychelles */
+  /** Seychelles. */
   | 'SC'
-  /** Sweden */
+  /** Sweden. */
   | 'SE'
-  /** Singapore */
+  /** Singapore. */
   | 'SG'
-  /** Saint Helena */
+  /** Saint Helena. */
   | 'SH'
-  /** Slovenia */
+  /** Slovenia. */
   | 'SI'
-  /** Svalbard and Jan Mayen */
+  /** Svalbard and Jan Mayen. */
   | 'SJ'
-  /** Slovakia */
+  /** Slovakia. */
   | 'SK'
-  /** Sierra Leone */
+  /** Sierra Leone. */
   | 'SL'
-  /** San Marino */
+  /** San Marino. */
   | 'SM'
-  /** Senegal */
+  /** Senegal. */
   | 'SN'
-  /** Somalia */
+  /** Somalia. */
   | 'SO'
-  /** Suriname */
+  /** Suriname. */
   | 'SR'
-  /** Sao Tome and Principe */
+  /** Sao Tome and Principe. */
   | 'ST'
-  /** El Salvador */
+  /** El Salvador. */
   | 'SV'
-  /** Sint Maarten (Dutch part) */
+  /** Sint Maarten. */
   | 'SX'
-  /** Swaziland */
+  /** Swaziland. */
   | 'SZ'
-  /** Turks and Caicos Islands */
+  /** Turks and Caicos Islands. */
   | 'TC'
-  /** Chad */
+  /** Chad. */
   | 'TD'
-  /** French Southern Territories */
+  /** French Southern Territories. */
   | 'TF'
-  /** Togo */
+  /** Togo. */
   | 'TG'
-  /** Thailand */
+  /** Thailand. */
   | 'TH'
-  /** Tajikistan */
+  /** Tajikistan. */
   | 'TJ'
-  /** Tokelau */
+  /** Tokelau. */
   | 'TK'
-  /** Timor-Leste */
+  /** Tokelau. */
   | 'TL'
-  /** Turkmenistan */
+  /** Turkmenistan. */
   | 'TM'
-  /** Tunisia */
+  /** Tunisia. */
   | 'TN'
-  /** Tonga */
+  /** Tonga. */
   | 'TO'
-  /** Turkey */
+  /** Turkey. */
   | 'TR'
-  /** Trinidad and Tobago */
+  /** Trinidad and Tobago. */
   | 'TT'
-  /** Tuvalu */
+  /** Tuvalu. */
   | 'TV'
-  /** Taiwan */
+  /** Taiwan, Province of China. */
   | 'TW'
-  /** Tanzania */
+  /** Tanzania, United Republic of. */
   | 'TZ'
-  /** Ukraine */
+  /** Ukraine. */
   | 'UA'
-  /** Uganda */
+  /** Uganda. */
   | 'UG'
-  /** United States Minor Outlying Islands */
+  /** United States Minor Outlying Islands. */
   | 'UM'
-  /** United States */
+  /** United States. */
   | 'US'
-  /** Uruguay */
+  /** Uruguay. */
   | 'UY'
-  /** Uzbekistan */
+  /** Uzbekistan. */
   | 'UZ'
-  /** Vatican City State */
+  /** Holy See (Vatican City state). */
   | 'VA'
-  /** Saint Vincent and the Grenadines */
+  /** Saint Vincent and the Grenadines. */
   | 'VC'
-  /** Venezuela */
+  /** Venezuela. */
   | 'VE'
-  /** British Virgin Islands */
+  /** Virgin Islands, British. */
   | 'VG'
-  /** Virgin Islands (US) */
+  /** Virgin Islands, U.S. */
   | 'VI'
-  /** Viet Nam */
+  /** Vietnam. */
   | 'VN'
-  /** Vanuatu */
+  /** Vanuatu. */
   | 'VU'
-  /** Wallis and Futuna */
+  /** Wallis and Futuna. */
   | 'WF'
-  /** Samoa */
+  /** Samoa. */
   | 'WS'
-  /** Yemen */
+  /** Yemen. */
   | 'YE'
-  /** Mayotte */
+  /** Mayotte. */
   | 'YT'
-  /** South Africa */
+  /** South Africa. */
   | 'ZA'
-  /** Zambia */
+  /** Zambia. */
   | 'ZM'
-  /** Zimbabwe */
+  /** Zimbabwe. */
   | 'ZW';
 
-/** The base request type for the **createOrReplaceUserNote** mutation. This container is used to define the content of the new or updated user note, and the item or order line item for which the user note will be attached. The specified item ID or order line item ID will create a new user note; if a note already exists for a specified value, it will be replaced.  */
+/** The base request type for the **createOrReplaceUserNote** mutation. This type is used to define the content of the new or updated user note, and the item or order line item for which the user note will be attached. The specified item ID or order line item ID will create a new user note; if a note already exists for a specified value, it will be replaced. */
 export type CreateOrReplaceUserNoteInput = {
   /** The unique identifier of the purchasable item in a single-SKU or multiple-SKU listing for which the user note is being created or updated. If the item is part of a multi-SKU listing, the identifier of the variation is required. */
   itemId: string | number;
@@ -564,322 +565,327 @@ export type CreateOrReplaceUserNoteInput = {
   orderLineItemId?: string | number | null | undefined;
   /**
    * The text content of the user note being created or updated.
+   *
    * **Maximum length**: 255 characters
    */
   userNote: string;
 };
 
-/** This enumeration type list the three-letter codes that represent currency types used in countries and territories of the world. */
+/**
+ * This enumerated type provides ISO 4217 three-letter currency codes. Each code represents an officially recognized national or supranational currency.
+ *
+ * **Note**: A supranational currency is a monetary unit issued or managed by a multi-country union or a central authority, rather than by a single country (for example, the euro).
+ */
 export type CurrencyAlpha3Code =
   /** This three-letter code indicates the currency is the United Arab Emirates Dirham. */
   | 'AED'
-  /** 	United Arab Emirates dirham */
+  /** This three-letter code indicates the currency is the Afghan Afghani. */
   | 'AFN'
-  /** 	Afghan afghani */
+  /** This three-letter code indicates the currency is the Albanian Lek. This value replaced ALK code. */
   | 'ALL'
-  /** 	Albanian lek */
+  /** This three-letter code indicates the currency is the Armenian Dram. */
   | 'AMD'
-  /** 	Armenian dram */
+  /** This three-letter code indicates the currency is the Angolan Kwanza. */
   | 'AOA'
-  /** 	Angolan kwanza */
+  /** This three-letter code indicates the currency is the Argentine peso. */
   | 'ARS'
-  /** 	Argentine peso */
+  /** This three-letter code indicates the currency is the Australian dollar. */
   | 'AUD'
-  /** 	Australian dollar */
+  /** This three-letter code indicates the currency is the Aruban florin. */
   | 'AWG'
-  /** 	Aruban florin */
+  /** This three-letter code indicates the currency is the Azerbaijani manat. */
   | 'AZN'
-  /** 	Azerbaijani manat */
+  /** This three-letter code indicates the currency is the Bosnia and Herzegovina Convertible Mark. */
   | 'BAM'
-  /** 	Bosnia and Herzegovina convertible mark */
+  /** This three-letter code indicates the currency is the Barbadian dollar. */
   | 'BBD'
-  /** 	Barbados dollar */
+  /** This three-letter code indicates the currency is the Bangladesh taka. */
   | 'BDT'
-  /** 	Bangladeshi taka */
+  /** This three-letter code indicates the currency is the Bulgarian lev. */
   | 'BGN'
-  /** 	Bulgarian lev */
+  /** This three-letter code indicates the currency is the Bahraini dinar. */
   | 'BHD'
-  /** 	Bahraini dinar */
+  /** This three-letter code indicates the currency is the Burundian franc. */
   | 'BIF'
-  /** 	Burundian franc */
+  /** This three-letter code indicates the currency is the Bermudian dollar. */
   | 'BMD'
-  /** 	Bermudian dollar */
+  /** This three-letter code indicates the currency is the Brunei Dollar. */
   | 'BND'
-  /** 	Brunei dollar */
+  /** This three-letter code indicates the currency is the Boliviano (the currency of Bolivia). */
   | 'BOB'
-  /** 	Bolivian Mvdol (funds code) */
+  /** This three-letter code indicates the currency is the Brazilian real. */
   | 'BRL'
-  /** 	Brazilian real */
+  /** This three-letter code indicates the currency is the Bahamian dollar. */
   | 'BSD'
-  /** 	Bahamian dollar */
+  /** This three-letter code indicates the currency is the Bhutanese ngultrum. */
   | 'BTN'
-  /** 	Bhutanese ngultrum */
+  /** This three-letter code indicates the currency is the Botswana Pula. */
   | 'BWP'
-  /** 	Botswana pula */
+  /** This three-letter code indicates the currency is the Belarusian Ruble. */
   | 'BYN'
-  /** 	Belarusian ruble */
+  /** This three-letter code indicates the currency is the Belize Dollar. */
   | 'BZD'
-  /** 	Belize dollar */
+  /** This three-letter code indicates the currency is the Canadian Dollar. */
   | 'CAD'
-  /** 	Canadian dollar */
+  /** This three-letter code indicates the currency is the Congolese Franc (official currency of the Democratic Republic of the Congo) . */
   | 'CDF'
-  /** 	WIR euro (complementary currency) */
+  /** This three-letter code indicates the currency is the Swiss Franc. */
   | 'CHF'
-  /** 	Unidad de Fomento (funds code) */
+  /** This three-letter code indicates the currency is the Chilean peso. */
   | 'CLP'
-  /** 	Chilean peso */
+  /** This three-letter code indicates the currency is the Chinese yuan (also known as renminbi). */
   | 'CNY'
-  /** 	Renminbi[6] */
+  /** This three-letter code indicates the currency is the Colombian Peso. */
   | 'COP'
-  /** 	Unidad de Valor Real (UVR) (funds code)[7] */
+  /** This three-letter code indicates the currency is the Costa Rican colon. */
   | 'CRC'
-  /** 	Costa Rican colon */
+  /** This three-letter code indicates the currency is the Cuban Peso. */
   | 'CUP'
-  /** 	Cuban peso */
+  /** This three-letter code indicates the currency is the Cape Verdean escudo (official currency of Cabo Verde island). */
   | 'CVE'
-  /** 	Cape Verdean escudo */
+  /** This three-letter code indicates the currency is the Czech Koruna. */
   | 'CZK'
-  /** 	Czech koruna */
+  /** This three-letter code indicates the currency is the Djiboutian franc. */
   | 'DJF'
-  /** 	Djiboutian franc */
+  /** This three-letter code indicates the currency is the Danish krone (official currency of Denmark, Greenland, and the Faroe Islands). */
   | 'DKK'
-  /** 	Danish krone */
+  /** This three-letter code indicates the currency is the Dominican Peso (official currency of the Dominican Republic). */
   | 'DOP'
-  /** 	Dominican peso */
+  /** This three-letter code indicates the currency is the Algerian Dinar. */
   | 'DZD'
-  /** 	Algerian dinar */
+  /** This three-letter code indicates the currency is the Egyptian Pound. */
   | 'EGP'
-  /** 	Egyptian pound */
+  /** This three-letter code indicates the currency is the Eritrean nakfa. */
   | 'ERN'
-  /** 	Eritrean nakfa */
+  /** This three-letter code indicates the currency is the Ethiopian Birr. */
   | 'ETB'
-  /** 	Ethiopian birr */
+  /** This three-letter code indicates the currency is the Euro, the currency used by countries in the European Union. */
   | 'EUR'
-  /** 	Euro */
+  /** This three-letter code indicates the currency is the Fijian dollar. */
   | 'FJD'
-  /** 	Fiji dollar */
+  /** This three-letter code indicates the currency is the Falkland Islands Pound, which is pegged to the British Pound Sterling (GBP). */
   | 'FKP'
-  /** 	Faroese Króna */
+  /** This three-letter code indicates the currency is the British Pound Sterling (also known as Great British Pound). */
   | 'GBP'
-  /** 	Pound sterling */
+  /** This three-letter code indicates the currency is the Georgian lari. */
   | 'GEL'
-  /** 	Georgian lari */
+  /** This three-letter code indicates the currency is the Ghana Cedi. */
   | 'GHS'
-  /** 	Guernsey Pound */
+  /** This three-letter code indicates the currency is the Gibraltar Pound, which is pegged to the British Pound Sterling (GBP). */
   | 'GIP'
-  /** 	Gibraltar pound */
+  /** This three-letter code indicates the currency is the Gambian dalasi (official currency of The Gambia). */
   | 'GMD'
-  /** 	Gambian dalasi */
+  /** This three-letter code indicates the currency is the Guinean Franc (official currency of Guinea). */
   | 'GNF'
-  /** 	Guinean franc */
+  /** This three-letter code indicates the currency is the Guatemalan Quetzal. */
   | 'GTQ'
-  /** 	Guatemalan quetzal */
+  /** This three-letter code indicates the currency is the Guyanese Dollar. */
   | 'GYD'
-  /** 	Guyanese dollar */
+  /** This three-letter code indicates the currency is the Hong Kong dollar. */
   | 'HKD'
-  /** 	Hong Kong dollar */
+  /** This three-letter code indicates the currency is the Honduran lempira. */
   | 'HNL'
-  /** 	Honduran lempira */
+  /** This three-letter code indicates the currency is the Haitian gourde. */
   | 'HTG'
-  /** 	Haitian gourde */
+  /** This three-letter code indicates the currency is the Hungarian forint. Hungary is a EU country, but is not using the Euro. */
   | 'HUF'
-  /** 	Hungarian forint */
+  /** This three-letter code indicates the currency is the Indonesian Rupiah. */
   | 'IDR'
-  /** 	Indonesian rupiah */
+  /** This three-letter code indicates the currency is the Israeli Shekel. */
   | 'ILS'
-  /** 	Israeli new shekel */
+  /** This three-letter code indicates the currency is the Indian Rupee. */
   | 'INR'
-  /** 	Isle of Man Pound */
+  /** This three-letter code indicates the currency is the Iraqi dinar. */
   | 'IQD'
-  /** 	Iraqi dinar */
+  /** This three-letter code indicates the currency is the Iranian Rial. */
   | 'IRR'
-  /** 	Iranian rial */
+  /** This three-letter code indicates the currency is the Icelandic Króna. */
   | 'ISK'
-  /** 	Icelandic króna */
+  /** This three-letter code indicates the currency is the Jamaican dollar. */
   | 'JMD'
-  /** 	Jamaican dollar */
+  /** This three-letter code indicates the currency is the Jordanian dinar. */
   | 'JOD'
-  /** 	Jordanian dinar */
+  /** This three-letter code indicates the currency is the Japanese Yen. */
   | 'JPY'
-  /** 	Japanese yen */
+  /** This three-letter code indicates the currency is the Kenyan Shilling. */
   | 'KES'
-  /** 	Kenyan shilling */
+  /** This three-letter code indicates the currency is the Kyrgyzstani som. */
   | 'KGS'
-  /** 	Kyrgyzstani som */
+  /** This three-letter code indicates the currency is the Cambodian riel. */
   | 'KHR'
-  /** 	Kiribati Dollar */
+  /** This three-letter code indicates the currency is the Comoro Franc (the official currency of the Comoros islands in East Africa). */
   | 'KMF'
-  /** 	North Korean won */
+  /** This three-letter code indicates the currency is the South Korean won. */
   | 'KRW'
-  /** 	South Korean won */
+  /** This three-letter code indicates the currency is the Kuwaiti dinar. */
   | 'KWD'
-  /** 	Kuwaiti dinar */
+  /** This three-letter code indicates the currency is the Cayman Islands Dollar. */
   | 'KYD'
-  /** 	Cayman Islands dollar */
+  /** This three-letter code indicates the currency is the Kazakhstani tenge. */
   | 'KZT'
-  /** 	Kazakhstani tenge */
+  /** This three-letter code indicates the currency is the Laotian kip. */
   | 'LAK'
-  /** 	Lao kip */
+  /** This three-letter code indicates the currency is the Lebanese Pound. */
   | 'LBP'
-  /** 	Lebanese pound */
+  /** This three-letter code indicates the currency is the Sri Lankan Rupee. */
   | 'LKR'
-  /** 	Sri Lankan rupee */
+  /** This three-letter code indicates the currency is the Liberian Dollar. */
   | 'LRD'
-  /** 	Liberian dollar */
+  /** This three-letter code indicates the currency is the Lesotho loti (the official currency of the Kingdom of Lesotho). */
   | 'LSL'
-  /** 	Lesotho loti */
+  /** This three-letter code indicates the currency is the Libyan Dinar. */
   | 'LYD'
-  /** 	Libyan dinar */
+  /** This three-letter code indicates the currency is the Moroccan Dirham. */
   | 'MAD'
-  /** 	Moroccan dirham */
+  /** This three-letter code indicates the currency is the Moldovan Leu. */
   | 'MDL'
-  /** 	Moldovan leu */
+  /** This three-letter code indicates the currency is the Malagasy Ariary (the official currency of Madagascar). */
   | 'MGA'
-  /** 	Malagasy ariary */
+  /** This three-letter code indicates the currency is the Macedonian Denar (the official currency of North Macedonia). */
   | 'MKD'
-  /** 	Macedonian denar */
+  /** This three-letter code indicates the currency is the Myanmar Kyat. */
   | 'MMK'
-  /** 	Myanmar kyat */
+  /** This three-letter code indicates the currency is the Mongolian Tögrög. */
   | 'MNT'
-  /** 	Mongolian tögrög */
+  /** This three-letter code indicates the currency is the Macanese Pataca (the official currency of Macau). */
   | 'MOP'
-  /** 	Macanese pataca */
+  /** This three-letter code indicates the currency is the Mauritanian ouguiya. */
   | 'MRU'
-  /** 	Mauritanian ouguiya */
+  /** This three-letter code indicates the currency is the Mauritian rupee (the official currency of Mauritius). */
   | 'MUR'
-  /** 	Mauritian rupee */
+  /** This three-letter code indicates the currency is the Maldivian rufiyaa (the official currency of the Maldives). */
   | 'MVR'
-  /** 	Maldivian rufiyaa */
+  /** This three-letter code indicates the currency is the Malawian Kwacha. */
   | 'MWK'
-  /** 	Malawian kwacha */
+  /** This three-letter code indicates the currency is the Mexican peso. */
   | 'MXN'
-  /** 	Mexican Unidad de Inversion (UDI) (funds code) */
+  /** This three-letter code indicates the currency is the Malaysian Ringgit. */
   | 'MYR'
-  /** 	Malaysian ringgit */
+  /** This three-letter code indicates the currency is the Mozambican metical. */
   | 'MZN'
-  /** 	Mozambican metical */
+  /** This three-letter code indicates the currency is the Namibian Dollar. */
   | 'NAD'
-  /** 	Namibian dollar */
+  /** This three-letter code indicates the currency is the Nigerian naira. */
   | 'NGN'
-  /** 	Nigerian naira */
+  /** This three-letter code indicates the currency is the Nicaraguan Córdoba Oro. */
   | 'NIO'
-  /** 	Nicaraguan córdoba */
+  /** This three-letter code indicates the currency is the Norwegian krone. */
   | 'NOK'
-  /** 	Norwegian krone */
+  /** This three-letter code indicates the currency is the Nepalese Rupee. */
   | 'NPR'
-  /** 	Nepalese rupee */
+  /** This three-letter code indicates the currency is the New Zealand dollar. */
   | 'NZD'
-  /** 	New Zealand dollar */
+  /** This three-letter code indicates the currency is the Omani rial. */
   | 'OMR'
-  /** 	Omani rial */
+  /** This three-letter code indicates the currency is the Panamanian Balboa. */
   | 'PAB'
-  /** 	Panamanian balboa */
+  /** This three-letter code indicates the currency is the Peruvian Sol. */
   | 'PEN'
-  /** 	Peruvian sol */
+  /** This three-letter code indicates the currency is the Papua New Guinean kina. */
   | 'PGK'
-  /** 	Papua New Guinean kina */
+  /** This three-letter code indicates the currency is the Philippine Peso. */
   | 'PHP'
-  /** 	Philippine peso[11] */
+  /** This three-letter code indicates the currency is the Pakistani Rupee. */
   | 'PKR'
-  /** 	Pakistani rupee */
+  /** This three-letter code indicates the currency is the Polish zloty. */
   | 'PLN'
-  /** 	Polish złoty */
+  /** This three-letter code indicates the currency is the Paraguayan guaraní. */
   | 'PYG'
-  /** 	Paraguayan guaraní */
+  /** This three-letter code indicates the currency is the Qatari riyal. */
   | 'QAR'
-  /** 	Qatari riyal */
+  /** This three-letter code indicates the currency is the Romanian New Leu. */
   | 'RON'
-  /** 	Romanian leu */
+  /** This three-letter code indicates the currency is the Serbian dinar. */
   | 'RSD'
-  /** 	Serbian dinar */
+  /** This three-letter code indicates the currency is the Russian Ruble. */
   | 'RUB'
-  /** 	Russian ruble */
+  /** This three-letter code indicates the currency is the Rwandan franc. */
   | 'RWF'
-  /** 	Rwandan franc */
+  /** This three-letter code indicates the currency is the Saudi riyal. */
   | 'SAR'
-  /** 	Saudi riyal */
+  /** This three-letter code indicates the currency is the Solomon Islands dollar. */
   | 'SBD'
-  /** 	Solomon Islands dollar */
+  /** This three-letter code indicates the currency is the Seychellois Rupee, the official currency of the Seychelles. */
   | 'SCR'
-  /** 	Seychelles rupee */
+  /** This three-letter code indicates the currency is the Sudanese Pound. */
   | 'SDG'
-  /** 	Sudanese pound */
+  /** This three-letter code indicates the currency is the Swedish Krona. */
   | 'SEK'
-  /** 	Swedish krona */
+  /** This three-letter code indicates the currency is the Singapore Dollar. */
   | 'SGD'
-  /** 	Singapore dollar */
+  /** This three-letter code indicates the currency is the Saint Helena Pound, the official currency in Saint Helena and Ascension Island . */
   | 'SHP'
-  /** 	Saint Helena pound */
+  /** This three-letter code indicates the currency is the Sierra Leonean Leone. */
   | 'SLE'
-  /** 	Sierra Leonean leone (new leone)[12][13][14] */
+  /** This three-letter code indicates the currency is the Somalian Shilling. */
   | 'SOS'
-  /** 	Somalian shilling */
+  /** This three-letter code indicates the currency is the Surinamese Dollar. */
   | 'SRD'
-  /** 	Surinamese dollar */
+  /** This three-letter code indicates the currency is the South Sudanese Pound. */
   | 'SSP'
-  /** 	South Sudanese pound */
+  /** This three-letter code indicates the currency is the São Tomé and Príncipe dobra. */
   | 'STN'
-  /** 	Salvadoran colón */
+  /** This three-letter code indicates the currency is the Syrian Pound. */
   | 'SYP'
-  /** 	Syrian pound */
+  /** This three-letter code indicates the currency is the  Eswatini Lilangeni, the official currency of Eswatini (formerly Swaziland). */
   | 'SZL'
-  /** 	Swazi lilangeni */
+  /** This three-letter code indicates the currency is the Thai Baht. */
   | 'THB'
-  /** 	Thai baht */
+  /** This three-letter code indicates the currency is the Tajikistani somoni. */
   | 'TJS'
-  /** 	Tajikistani somoni */
+  /** This three-letter code indicates the currency is the Turkmenistan manat. */
   | 'TMT'
-  /** 	Turkmenistan manat */
+  /** This three-letter code indicates the currency is the Tunisian Dinar. */
   | 'TND'
-  /** 	Tunisian dinar */
+  /** This three-letter code indicates the currency is the Tongan paʻanga. */
   | 'TOP'
-  /** 	Tongan paʻanga */
+  /** This three-letter code indicates the currency is the Turkish lira. */
   | 'TRY'
-  /** 	Turkish lira */
+  /** This three-letter code indicates the currency is the Trinidad and Tobago Dollar. */
   | 'TTD'
-  /** 	Tuvaluan Dollar */
+  /** This three-letter code indicates the currency is the New Taiwan dollar. */
   | 'TWD'
-  /** 	New Taiwan dollar */
+  /** This three-letter code indicates the currency is the Tanzanian Shilling. */
   | 'TZS'
-  /** 	Tanzanian shilling */
+  /** This three-letter code indicates the currency is the Ukrainian hryvnia. */
   | 'UAH'
-  /** 	Ukrainian hryvnia */
+  /** This three-letter code indicates the currency is the Ugandan shilling. */
   | 'UGX'
-  /** 	Ugandan shilling */
+  /** This three-letter code indicates the currency is the United States dollar. */
   | 'USD'
-  /** 	Uruguay Peso en Unidades Indexadas (URUIURUI) (funds code) */
+  /** This three-letter code indicates the currency is the Uruguayan peso. */
   | 'UYU'
-  /** 	Unidad previsional[16] */
+  /** This three-letter code indicates the currency is the Uzbekistani som. */
   | 'UZS'
-  /** 	Venezuelan digital bolívar[17] */
+  /** This three-letter code is no longer valid, and was replaced by VED to represent the Bolívar Digital, the official currency of Venezuela. */
   | 'VES'
-  /** 	Venezuelan sovereign bolívar[11] */
+  /** This three-letter code indicates the currency is the Vietnamese đồng. */
   | 'VND'
-  /** 	Vietnamese đồng */
+  /** This three-letter code indicates the currency is the Vanuatu vatu. */
   | 'VUV'
-  /** 	Vanuatu vatu */
+  /** This three-letter code indicates the currency is the Samoan tala. */
   | 'WST'
-  /** 	Arab Accounting Dinar[18] */
+  /** This three-letter code indicates the currency is the Central African CFA franc, which is the official currency for six Central African countries that form the Economic and Monetary Community of Central Africa (CEMAC). */
   | 'XAF'
-  /** 	European Unit of Account 17 (E.U.A.-17) (bond market unit) */
+  /** This three-letter code indicates the currency is the Eastern Caribbean dollar, the official currency shared by eight island countries and territories in the Eastern Caribbean. */
   | 'XCD'
-  /** 	Special drawing rights */
+  /** This three-letter code refers to the West African CFA franc, which is the official currency for eight West African countries that form the West African Economic and Monetary Union (UEMOA). */
   | 'XOF'
-  /** 	Palladium (one troy ounce) */
+  /** This three-letter code refers to the CFP franc (franc Pacifique or Pacific franc), the official currency used in three French overseas collectivities in the Pacific Ocean. */
   | 'XPF'
-  /** 	No currency */
+  /** This three-letter code indicates the currency is the Yemeni rial. */
   | 'YER'
-  /** 	Yemeni rial */
+  /** This three-letter code indicates the currency is the South African rand. */
   | 'ZAR'
-  /** 	South African rand */
+  /** This three-letter code indicates the currency is the Zambian kwacha. */
   | 'ZMW';
 
 /** This enumerated type contains the reason a custom list operation failed. */
 export type CustomListFailureReason =
-  /** The specified custom list cannot be found. */
+  /** This value indicates that the specified custom list cannot be found. */
   | 'CUSTOM_LIST_NOT_FOUND';
 
-/** The base request type for the **deleteUserNote** mutation. This type defines the item or order line item for which the user note will be deleted. The input must specify the exact same item ID or order line item ID specified when creating the user note. If not, the mutation will fail.  */
+/** The base request type for the **deleteUserNote** mutation. This type defines the item or order line item for which the user note will be deleted. The input must specify the exact same item ID or order line item ID specified when creating the user note. If not, the mutation will fail. */
 export type DeleteUserNoteInput = {
   /** The unique identifier of the purchasable item in a single-SKU or multiple-SKU listing for which the user note is being deleted. */
   itemId: string | number;
@@ -887,7 +893,7 @@ export type DeleteUserNoteInput = {
   orderLineItemId?: string | number | null | undefined;
 };
 
-/** Input object for `itemBiddingActivity` query. */
+/** Input object for **itemBiddingActivity** query. */
 export type ItemBiddingActivityInput = {
   /** The unique identifier of the item for which the auction details are being requested. */
   itemId: string | number;
@@ -901,45 +907,47 @@ export type PageInfoInput = {
   pageCursor?: string | null | undefined;
 };
 
-/** The base request type for the **removeFromWatchList** mutation. */
+/** The base input type for the **removeFromWatchList** mutation. */
 export type RemoveFromWatchListInput = {
   /**
    * An array of items to be removed from the user's Watchlist.
-   * **Note:** This array must contain at least one item.
+   *
+   * **Note**: This array must contain at least one item.
    */
   itemsToRemove: Array<WatchListEntryToRemove>;
 };
 
-/** Optional parameters that define a date range for which user bidding activity is being requested as well as how the returned data are organized. */
+/** This type defines optional parameters that define a date range for which user bidding activity is being requested as well as how the returned data are organized. */
 export type UserBiddingActivityInput = {
   /**
    * Optional filters used to specify:
    * - The date range for which bidding activity data are returned.
    * - The maximum number of items that can appear on one page of the result set.
    *
-   * When this container is omitted, by default the query returns:
+   * When This object is omitted, by default the query returns:
    * - A list of items for which the user has placed a bid during the previous 90-day window.
    * - The first 20 results with pagination.
    */
   filter?: BiddingActivityFilter | null | undefined;
 };
 
-/** This type is used to specify an array of up to 10 specific user custom Watchlists by their unique identifiers. This can be used to request only a subset of the user's custom lists, rather of retrieving all of them. */
+/** This type is used to specify an array of up to 10 specific user custom Watchlists by their unique identifiers. This can be used to request only a subset of the user's custom lists, rather than retrieving all of them. */
 export type UserCustomListFilter = {
   /**
-   * An array of custom list identifiers specifying the user custom Watchlists to be retrieved. This array must contain at least one valid list ID, and each ID must correspond to a custom list owned by the authenticated user.
+   * An array of custom list identifiers specifying the user custom Watchlists to be retrieved. This array must contain at least one valid custom list ID, and each ID must correspond to a custom list owned by the authenticated user.
+   *
    * **Maximum number of IDs**: 10 per request
    */
   customListIds: Array<string | number>;
 };
 
-/** The base request type for the **userCustomLists** query. This container is used to specify input parameters for retrieving the user's custom Watchlists.  */
+/** This base request type for the **userCustomLists** query is used to specify input parameters for retrieving the user's custom Watchlists. */
 export type UserCustomListsInput = {
-  /** This container can be used to specify up to 10 custom list to retrieve using the **userCustomLists** query. If this field is not provided, all user's custom lists will be returned in the response. */
+  /** This object can be used to specify up to 10 custom list to retrieve using the **userCustomLists** query. If this field is not provided, all user's custom lists will be returned in the response. */
   filter?: UserCustomListFilter | null | undefined;
 };
 
-/** This enumerated type contains the values that specify the eBay marketplaces where registration can be performed. */
+/** This enumerated type contains the values that indicate which eBay marketplace that the user created their eBay account. */
 export type UserRegistrationMarketplace =
   /** This enumeration value indicates the applicable marketplace is eBay Austria. */
   | 'EBAY_AT'
@@ -947,6 +955,8 @@ export type UserRegistrationMarketplace =
   | 'EBAY_AU'
   /** This enumeration value indicates the applicable marketplace is eBay Belgium. */
   | 'EBAY_BE'
+  /** This enumeration value indicates the applicable marketplace is eBay Belgium (Dutch). */
+  | 'EBAY_BENL'
   /** This enumeration value indicates the applicable marketplace is eBay Canada. */
   | 'EBAY_CA'
   /** This enumeration value indicates the applicable marketplace is eBay Switzerland. */
@@ -981,23 +991,24 @@ export type UserRegistrationMarketplace =
   | 'EBAY_US';
 
 /**
- * The base request type for the **userWatchList** query. This container is used to specify pagination parameters for retrieving a user's default Watchlist.
+ * The base request type for the **userWatchList** query. This object is used to specify pagination parameters for retrieving a user's default Watchlist.
+ *
  * **Note**: All parameters are optional. If not provided, default values will be used.
  */
 export type UserWatchListInput = {
-  /** This container can be used to specify optional pagination settings that can be used to control page size and navigate through multiple pages of results. If pagination settings are not provided through this container, default pagination parameters will be applied. */
+  /** This object can be used to specify optional pagination settings that can be used to control page size and navigate through multiple pages of results. If pagination settings are not provided through this object, default pagination parameters will be applied. */
   pagination?: PageInfoInput | null | undefined;
 };
 
-/** This enumerated type contains the reason an item failed to be added to a user's Watchlist. */
+/** This enumerated type contains the reasons why an item might fail to be added to a user's Watchlist. */
 export type WatchListAddFailureReason =
-  /** The item is already in the user's Watchlist. */
+  /** This enum value indicates that the item is already in the user's Watchlist. */
   | 'ITEM_ALREADY_WATCHED'
-  /** The listing is not part of an active listing and cannot be added to a Watchlist. */
+  /** This enum value indicates that the listing is not part of an active listing and cannot be added to a Watchlist. */
   | 'ITEM_NOT_ACTIVE'
-  /** The specified item ID cannot be found. */
+  /** This enum value indicates that the specified item ID cannot be found. */
   | 'ITEM_NOT_FOUND'
-  /** The user's Watchlist is full and no further items can be added at this time. */
+  /** This enum value indicates that the user's Watchlist is full and no further items can be added at this time. */
   | 'WATCHLIST_FULL';
 
 /** This type is used to specify an item to be added to a user's Watchlist. */

@@ -161,6 +161,9 @@ export type CustomPolicyRequest = {
     name: string;
 };
 
+/**
+ * The response payload for requests that return a list of custom policies.
+ */
 export type CustomPolicyResponse = {
     /**
      * This array contains the custom policies that match the input criteria.
@@ -190,7 +193,6 @@ export type CustomPolicyResponse = {
      * <i>This field is for future use.</i>
      */
     total?: number;
-    description?: unknown;
 };
 
 /**
