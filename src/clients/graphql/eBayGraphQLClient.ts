@@ -34,8 +34,6 @@ import {
   type RemoveAllFromWatchListMutationVariables,
   type RemoveFromWatchListMutation,
   type RemoveFromWatchListMutationVariables,
-  type UserQuery,
-  type UserQueryVariables,
   type UserBiddingActivityQuery,
   type UserBiddingActivityQueryVariables,
   type UserCustomListsQuery,
@@ -168,18 +166,6 @@ export class EBayGraphQLClient {
   ): Promise<RemoveFromWatchListMutation> {
     return this.run(
       (headers) => this.sdk.RemoveFromWatchList(variables, headers),
-      accessToken,
-      requestOptions
-    );
-  }
-
-  user(
-    variables?: UserQueryVariables,
-    accessToken?: string,
-    requestOptions?: RequestOptions
-  ): Promise<UserQuery> {
-    return this.run(
-      (headers) => this.sdk.User(variables, headers),
       accessToken,
       requestOptions
     );

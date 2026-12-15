@@ -68,7 +68,6 @@ export class AccountV2Client extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getRateTable({
         client: this.client,
-        throwOnError: true,
         path: { rate_table_id: rateTableId },
         headers: this.headers(accessToken, requestOptions),
       })
@@ -84,7 +83,6 @@ export class AccountV2Client extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       updateShippingCost({
         client: this.client,
-        throwOnError: true,
         path: { rate_table_id: rateTableId },
         body,
         headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
@@ -99,7 +97,6 @@ export class AccountV2Client extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getPayoutSettings({
         client: this.client,
-        throwOnError: true,
         headers: this.headers(accessToken, requestOptions),
       })
     );
@@ -113,7 +110,6 @@ export class AccountV2Client extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       updatePayoutPercentage({
         client: this.client,
-        throwOnError: true,
         body,
         headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json" },
       })
@@ -129,7 +125,6 @@ export class AccountV2Client extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       createCalculatedShippingRules({
         client: this.client,
-        throwOnError: true,
         body,
         headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json", "X-EBAY-C-MARKETPLACE-ID": xEbayCMarketplaceId },
       })
@@ -145,7 +140,6 @@ export class AccountV2Client extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       createFlatShippingRules({
         client: this.client,
-        throwOnError: true,
         body,
         headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json", "X-EBAY-C-MARKETPLACE-ID": xEbayCMarketplaceId },
       })
@@ -161,7 +155,6 @@ export class AccountV2Client extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       createPromotionalShippingRule({
         client: this.client,
-        throwOnError: true,
         body,
         headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json", "X-EBAY-C-MARKETPLACE-ID": xEbayCMarketplaceId },
       })
@@ -176,7 +169,6 @@ export class AccountV2Client extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getCombinedShippingRules({
         client: this.client,
-        throwOnError: true,
         headers: { ...this.headers(accessToken, requestOptions), "X-EBAY-C-MARKETPLACE-ID": xEbayCMarketplaceId },
       })
     );
@@ -191,7 +183,6 @@ export class AccountV2Client extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       updateCalculatedShippingRules({
         client: this.client,
-        throwOnError: true,
         body,
         headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json", "X-EBAY-C-MARKETPLACE-ID": xEbayCMarketplaceId },
       })
@@ -207,7 +198,6 @@ export class AccountV2Client extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       updateCombinedPayments({
         client: this.client,
-        throwOnError: true,
         body,
         headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json", "X-EBAY-C-MARKETPLACE-ID": xEbayCMarketplaceId },
       })
@@ -223,7 +213,6 @@ export class AccountV2Client extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       updateFlatShippingRules({
         client: this.client,
-        throwOnError: true,
         body,
         headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json", "X-EBAY-C-MARKETPLACE-ID": xEbayCMarketplaceId },
       })
@@ -239,7 +228,6 @@ export class AccountV2Client extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       updatePromotionalShippingRule({
         client: this.client,
-        throwOnError: true,
         body,
         headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json", "X-EBAY-C-MARKETPLACE-ID": xEbayCMarketplaceId },
       })
@@ -255,7 +243,6 @@ export class AccountV2Client extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getUserPreferences({
         client: this.client,
-        throwOnError: true,
         query,
         headers: { ...this.headers(accessToken, requestOptions), "X-EBAY-C-MARKETPLACE-ID": xEbayCMarketplaceId },
       })
@@ -271,7 +258,6 @@ export class AccountV2Client extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       setUserPreferences({
         client: this.client,
-        throwOnError: true,
         body,
         headers: { ...this.headers(accessToken, requestOptions), "Content-Type": "application/json", "X-EBAY-C-MARKETPLACE-ID": xEbayCMarketplaceId },
       })

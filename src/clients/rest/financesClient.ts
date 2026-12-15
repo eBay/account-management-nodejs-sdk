@@ -64,7 +64,6 @@ export class FinancesClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getOrderEarnings({
         client: this.client,
-        throwOnError: true,
         query,
         headers: { ...this.headers(accessToken, requestOptions), "X-EBAY-C-MARKETPLACE-ID": xEbayCMarketplaceId },
       })
@@ -80,7 +79,6 @@ export class FinancesClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getOrderEarningsById({
         client: this.client,
-        throwOnError: true,
         path: { order_id: orderId },
         headers: { ...this.headers(accessToken, requestOptions), "X-EBAY-C-MARKETPLACE-ID": xEbayCMarketplaceId },
       })
@@ -96,7 +94,6 @@ export class FinancesClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getOrderEarningsSummary({
         client: this.client,
-        throwOnError: true,
         query,
         headers: { ...this.headers(accessToken, requestOptions), "X-EBAY-C-MARKETPLACE-ID": xEbayCMarketplaceId },
       })
@@ -112,7 +109,6 @@ export class FinancesClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getPayout({
         client: this.client,
-        throwOnError: true,
         path: { payout_Id: payoutId },
         headers: { ...this.headers(accessToken, requestOptions), "X-EBAY-C-MARKETPLACE-ID": xEbayCMarketplaceId },
       })
@@ -128,7 +124,6 @@ export class FinancesClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getPayouts({
         client: this.client,
-        throwOnError: true,
         query,
         headers: { ...this.headers(accessToken, requestOptions), "X-EBAY-C-MARKETPLACE-ID": xEbayCMarketplaceId },
       })
@@ -144,7 +139,6 @@ export class FinancesClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getPayoutSummary({
         client: this.client,
-        throwOnError: true,
         query,
         headers: { ...this.headers(accessToken, requestOptions), "X-EBAY-C-MARKETPLACE-ID": xEbayCMarketplaceId },
       })
@@ -159,7 +153,6 @@ export class FinancesClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getSellerFundsSummary({
         client: this.client,
-        throwOnError: true,
         headers: { ...this.headers(accessToken, requestOptions), "X-EBAY-C-MARKETPLACE-ID": xEbayCMarketplaceId },
       })
     );
@@ -174,7 +167,6 @@ export class FinancesClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getTransactions({
         client: this.client,
-        throwOnError: true,
         query,
         headers: { ...this.headers(accessToken, requestOptions), "X-EBAY-C-MARKETPLACE-ID": xEbayCMarketplaceId },
       })
@@ -190,7 +182,6 @@ export class FinancesClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getTransactionSummary({
         client: this.client,
-        throwOnError: true,
         query,
         headers: { ...this.headers(accessToken, requestOptions), "X-EBAY-C-MARKETPLACE-ID": xEbayCMarketplaceId },
       })
@@ -206,7 +197,6 @@ export class FinancesClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getTransfer({
         client: this.client,
-        throwOnError: true,
         path: { transfer_Id: transferId },
         headers: { ...this.headers(accessToken, requestOptions), "X-EBAY-C-MARKETPLACE-ID": xEbayCMarketplaceId },
       })
@@ -222,7 +212,6 @@ export class FinancesClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getBillingActivities({
         client: this.client,
-        throwOnError: true,
         query,
         headers: { ...this.headers(accessToken, requestOptions), ...(acceptLanguage === undefined ? {} : { "Accept-Language": acceptLanguage }) },
       })

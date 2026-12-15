@@ -947,49 +947,6 @@ export type UserCustomListsInput = {
   filter?: UserCustomListFilter | null | undefined;
 };
 
-/** This enumerated type contains the values that indicate which eBay marketplace that the user created their eBay account. */
-export type UserRegistrationMarketplace =
-  /** This enumeration value indicates the applicable marketplace is eBay Austria. */
-  | 'EBAY_AT'
-  /** This enumeration value indicates the applicable marketplace is eBay Australia. */
-  | 'EBAY_AU'
-  /** This enumeration value indicates the applicable marketplace is eBay Belgium. */
-  | 'EBAY_BE'
-  /** This enumeration value indicates the applicable marketplace is eBay Belgium (Dutch). */
-  | 'EBAY_BENL'
-  /** This enumeration value indicates the applicable marketplace is eBay Canada. */
-  | 'EBAY_CA'
-  /** This enumeration value indicates the applicable marketplace is eBay Switzerland. */
-  | 'EBAY_CH'
-  /** This enumeration value indicates the applicable marketplace is eBay Germany. */
-  | 'EBAY_DE'
-  /** This enumeration value indicates the applicable marketplace is eBay Spain. */
-  | 'EBAY_ES'
-  /** This enumeration value indicates the applicable marketplace is eBay France. */
-  | 'EBAY_FR'
-  /** This enumeration value indicates the applicable marketplace is eBay UK. */
-  | 'EBAY_GB'
-  /** This enumeration value indicates the applicable marketplace is eBay Hong Kong. */
-  | 'EBAY_HK'
-  /** This enumeration value indicates the applicable marketplace is eBay Ireland. */
-  | 'EBAY_IE'
-  /** This enumeration value indicates the applicable marketplace is eBay Italy. */
-  | 'EBAY_IT'
-  /** This enumeration value indicates the applicable marketplace is eBay Malaysia. */
-  | 'EBAY_MY'
-  /** This enumeration value indicates the applicable marketplace is eBay Netherlands. */
-  | 'EBAY_NL'
-  /** This enumeration value indicates the applicable marketplace is eBay Philippines. */
-  | 'EBAY_PH'
-  /** This enumeration value indicates the applicable marketplace is eBay Poland. */
-  | 'EBAY_PL'
-  /** This enumeration value indicates the applicable marketplace is eBay Singapore. */
-  | 'EBAY_SG'
-  /** This enumeration value indicates the applicable marketplace is eBay Taiwan. */
-  | 'EBAY_TW'
-  /** This enumeration value indicates the applicable marketplace is eBay US. */
-  | 'EBAY_US';
-
 /**
  * The base request type for the **userWatchList** query. This object is used to specify pagination parameters for retrieving a user's default Watchlist.
  *
@@ -1088,11 +1045,6 @@ export type RemoveFromWatchListMutation = { removeFromWatchList:
     | { __typename: 'RemoveFromWatchListPartialFailure', errorCode: string, errorMessage: string, numberOfItemsUnwatched: number, watchListCount: number, watchListMaximum: number, failedItems: Array<{ reason: WatchListRemoveFailureReason, item: { itemId: string } }>, removedItems: Array<{ itemId: string }> }
     | { __typename: 'RemoveFromWatchListSuccess', numberOfItemsUnwatched: number, watchListCount: number, watchListMaximum: number, removedItems: Array<{ itemId: string }> }
    };
-
-export type UserQueryVariables = Exact<{ [key: string]: never; }>;
-
-
-export type UserQuery = { user: { username: string | null, userIdLastChangedAt: string | null, userIdChanged: boolean | null, userId: string, userCreatedAt: string | null, registrationMarketPlace: UserRegistrationMarketplace | null, newUser: boolean | null, individualIdentityProfile: { email: string | null, lastName: string | null, firstName: string | null, middleName: string | null, primaryPhone: { dialCode: string | null, countryCode: CountryAlpha2Code | null, phoneNumber: string | null, phoneNumberType: string | null } | null, profileAddress: { addressLine1: string | null, addressLine2: string | null, city: string | null, countryCode: CountryAlpha2Code | null, postalCode: string | null, stateOrProvince: string | null } | null } | null } | null };
 
 export type UserBiddingActivityQueryVariables = Exact<{
   input: UserBiddingActivityInput;
@@ -1361,39 +1313,6 @@ export const RemoveFromWatchListDocument = gql`
   }
 }
     `;
-export const UserDocument = gql`
-    query User {
-  user {
-    username
-    userIdLastChangedAt
-    userIdChanged
-    userId
-    userCreatedAt
-    registrationMarketPlace
-    newUser
-    individualIdentityProfile {
-      email
-      lastName
-      firstName
-      middleName
-      primaryPhone {
-        dialCode
-        countryCode
-        phoneNumber
-        phoneNumberType
-      }
-      profileAddress {
-        addressLine1
-        addressLine2
-        city
-        countryCode
-        postalCode
-        stateOrProvince
-      }
-    }
-  }
-}
-    `;
 export const UserBiddingActivityDocument = gql`
     query UserBiddingActivity($input: UserBiddingActivityInput!) {
   userBiddingActivity(input: $input) {
@@ -1564,9 +1483,6 @@ export function getSdk(client: GraphQLClient, withWrapper: SdkFunctionWrapper = 
     },
     RemoveFromWatchList(variables: RemoveFromWatchListMutationVariables, requestHeaders?: GraphQLClientRequestHeaders, signal?: RequestInit['signal']): Promise<RemoveFromWatchListMutation> {
       return withWrapper((wrappedRequestHeaders) => client.request<RemoveFromWatchListMutation>({ document: RemoveFromWatchListDocument, variables, requestHeaders: { ...requestHeaders, ...wrappedRequestHeaders }, signal }), 'RemoveFromWatchList', 'mutation', variables);
-    },
-    User(variables?: UserQueryVariables, requestHeaders?: GraphQLClientRequestHeaders, signal?: RequestInit['signal']): Promise<UserQuery> {
-      return withWrapper((wrappedRequestHeaders) => client.request<UserQuery>({ document: UserDocument, variables, requestHeaders: { ...requestHeaders, ...wrappedRequestHeaders }, signal }), 'User', 'query', variables);
     },
     UserBiddingActivity(variables: UserBiddingActivityQueryVariables, requestHeaders?: GraphQLClientRequestHeaders, signal?: RequestInit['signal']): Promise<UserBiddingActivityQuery> {
       return withWrapper((wrappedRequestHeaders) => client.request<UserBiddingActivityQuery>({ document: UserBiddingActivityDocument, variables, requestHeaders: { ...requestHeaders, ...wrappedRequestHeaders }, signal }), 'UserBiddingActivity', 'query', variables);

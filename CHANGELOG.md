@@ -1,5 +1,23 @@
 # ChangeLog
 
+## 0.5.0 (12/14/2026)
+
+### Breaking changes
+
+- The `user` GraphQL operation moved from `EBayGraphQLClient` to `OtherApisGraphQLClient` in `@ebay/other-apis-nodejs-sdk`.
+
+### Fixed
+
+- REST errors keep their HTTP status. `AccountManagementException.statusCode` is now set for every HTTP error response, and the message reads `HTTP <status>: <eBay error message>` instead of `Unknown error`.
+
+### Added
+
+- `AccountManagementException.responseBody` holds the decoded error response body, including eBay's `errors` array.
+
+### Changed
+
+- Regenerated from the latest SDK definitions.
+
 ## 0.4.0 (11/26/2026)
 
 ### Security
