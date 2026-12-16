@@ -1,5 +1,11 @@
 # ChangeLog
 
+## 0.6.0 (12/16/2026)
+
+### Breaking changes
+
+- GraphQL types no longer use `unknown` for custom scalars. `Amount.value` is now `string` and `BuyerBiddingSummary.bidsWithSellerPercentage` is now `number`.
+
 ## 0.5.0 (12/14/2026)
 
 ### Breaking changes
