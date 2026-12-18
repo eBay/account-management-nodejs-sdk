@@ -16,7 +16,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client/index.js';
 import { client } from './client.gen.js';
-import type { GetBillingActivitiesData, GetBillingActivitiesErrors, GetBillingActivitiesResponses, GetOrderEarningsByIdData, GetOrderEarningsByIdErrors, GetOrderEarningsByIdResponses, GetOrderEarningsData, GetOrderEarningsErrors, GetOrderEarningsResponses, GetOrderEarningsSummaryData, GetOrderEarningsSummaryErrors, GetOrderEarningsSummaryResponses, GetPayout2Data, GetPayout2Errors, GetPayout2Responses, GetPayoutData, GetPayoutErrors, GetPayoutResponses, GetPayoutsData, GetPayoutsErrors, GetPayoutsResponses, GetPayoutSummaryData, GetPayoutSummaryErrors, GetPayoutSummaryResponses, GetSellerFundsSummaryData, GetSellerFundsSummaryErrors, GetSellerFundsSummaryResponses, GetTransactionsData, GetTransactionsErrors, GetTransactionsResponses, GetTransactionSummaryData, GetTransactionSummaryErrors, GetTransactionSummaryResponses, GetTransfer2Data, GetTransfer2Errors, GetTransfer2Responses, GetTransferData, GetTransferErrors, GetTransferResponses } from './types.gen.js';
+import type { GetBillingActivitiesData, GetBillingActivitiesErrors, GetBillingActivitiesResponses, GetOrderEarningsByIdData, GetOrderEarningsByIdErrors, GetOrderEarningsByIdResponses, GetOrderEarningsData, GetOrderEarningsErrors, GetOrderEarningsResponses, GetOrderEarningsSummaryData, GetOrderEarningsSummaryErrors, GetOrderEarningsSummaryResponses, GetPayoutData, GetPayoutErrors, GetPayoutResponses, GetPayoutsData, GetPayoutsErrors, GetPayoutsResponses, GetPayoutSummaryData, GetPayoutSummaryErrors, GetPayoutSummaryResponses, GetSellerFundsSummaryData, GetSellerFundsSummaryErrors, GetSellerFundsSummaryResponses, GetTransactionsData, GetTransactionsErrors, GetTransactionsResponses, GetTransactionSummaryData, GetTransactionSummaryErrors, GetTransactionSummaryResponses, GetTransferData, GetTransferErrors, GetTransferResponses } from './types.gen.js';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -88,11 +88,11 @@ export const getOrderEarningsSummary = <ThrowOnError extends boolean = false>(op
  */
 export const getPayout = <ThrowOnError extends boolean = false>(options: Options<GetPayoutData, ThrowOnError>): RequestResult<GetPayoutResponses, GetPayoutErrors, ThrowOnError> => (options.client ?? client).get<GetPayoutResponses, GetPayoutErrors, ThrowOnError>({
     security: [{
-            key: 'api_auth',
+            key: 'oauth2_api_scope_sell_finances',
             scheme: 'bearer',
             type: 'http'
         }],
-    url: '/payout/{payout_Id}',
+    url: '/payout/{payout_id}',
     ...options
 });
 
@@ -186,11 +186,11 @@ export const getTransactionSummary = <ThrowOnError extends boolean = false>(opti
  */
 export const getTransfer = <ThrowOnError extends boolean = false>(options: Options<GetTransferData, ThrowOnError>): RequestResult<GetTransferResponses, GetTransferErrors, ThrowOnError> => (options.client ?? client).get<GetTransferResponses, GetTransferErrors, ThrowOnError>({
     security: [{
-            key: 'api_auth',
+            key: 'oauth2_api_scope_sell_finances',
             scheme: 'bearer',
             type: 'http'
         }],
-    url: '/transfer/{transfer_Id}',
+    url: '/transfer/{transfer_id}',
     ...options
 });
 
@@ -204,33 +204,5 @@ export const getBillingActivities = <ThrowOnError extends boolean = false>(optio
             type: 'http'
         }],
     url: '/billing_activity',
-    ...options
-});
-
-/**
- * This method retrieves details on a specific seller payout. The unique identifier of the payout is passed in as a path parameter at the end of the call URI.
- *
- */
-export const getPayout2 = <ThrowOnError extends boolean = false>(options: Options<GetPayout2Data, ThrowOnError>): RequestResult<GetPayout2Responses, GetPayout2Errors, ThrowOnError> => (options.client ?? client).get<GetPayout2Responses, GetPayout2Errors, ThrowOnError>({
-    security: [{
-            key: 'oauth2_api_scope_sell_finances',
-            scheme: 'bearer',
-            type: 'http'
-        }],
-    url: '/payout/{payout_id}',
-    ...options
-});
-
-/**
- * This method retrieves detailed information regarding a TRANSFER transaction type. A TRANSFER is a monetary transaction type that involves a seller transferring money to eBay for reimbursement of one or more charges. For example, when a seller reimburses eBay for a buyer refund.
- *
- */
-export const getTransfer2 = <ThrowOnError extends boolean = false>(options: Options<GetTransfer2Data, ThrowOnError>): RequestResult<GetTransfer2Responses, GetTransfer2Errors, ThrowOnError> => (options.client ?? client).get<GetTransfer2Responses, GetTransfer2Errors, ThrowOnError>({
-    security: [{
-            key: 'oauth2_api_scope_sell_finances',
-            scheme: 'bearer',
-            type: 'http'
-        }],
-    url: '/transfer/{transfer_id}',
     ...options
 });

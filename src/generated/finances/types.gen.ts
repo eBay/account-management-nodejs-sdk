@@ -897,11 +897,6 @@ export type TransferDetail = {
 export type ErrorCategoryEnum = 'APPLICATION' | 'BUSINESS' | 'REQUEST';
 
 /**
- * Defines the list of valid eBay marketplaces.
- */
-export type MarketplaceIdEnum = 'EBAY_US' | 'EBAY_CA' | 'EBAY_GB' | 'EBAY_AU' | 'EBAY_AT' | 'EBAY_BE' | 'EBAY_DE' | 'EBAY_IT' | 'EBAY_NL' | 'EBAY_ES' | 'EBAY_CH' | 'EBAY_TW' | 'EBAY_CZ' | 'EBAY_DK' | 'EBAY_FI' | 'EBAY_FR' | 'EBAY_GR' | 'EBAY_HK' | 'EBAY_HU' | 'EBAY_IN' | 'EBAY_ID' | 'EBAY_IE' | 'EBAY_IL' | 'EBAY_MY' | 'EBAY_NZ' | 'EBAY_NO' | 'EBAY_PH' | 'EBAY_PL' | 'EBAY_PT' | 'EBAY_PR' | 'EBAY_RU' | 'EBAY_SG' | 'EBAY_ZA' | 'EBAY_SE' | 'EBAY_TH' | 'EBAY_VN' | 'EBAY_CN' | 'EBAY_JP' | 'EBAY_PE' | 'EBAY_MOTORS_US';
-
-/**
  * An enumerated type that identifies the type of reference ID provided. | - **CANCELLATION_ID**: This enumeration value indicates that the ID provided refers to the unique identifier of a cancellation. - **CASE_ID**: This enumeration value indicates that the ID provided refers to the unique identifier of a case. - **INVOICE**: This enumeration value indicates that the ID provided refers to the unique identifier of an invoice. It indicates that the seller will be billed by invoice, and fees will not be deducted from the payout.<br><br><b>Note</b>: This enumeration value applies only to <code>NON_SALE_CHARGE transactions</code>. - **ITEM_ID**: This enumeration value indicates that the ID provided refers to the unique identifier of an item. It is used to identify listing-related fees.<br><br><b>Note</b>: This enumeration value applies only to NON_SALE_CHARGE transactions. - **ORDER_ID**: This enumeration value indicates that the ID provided refers to the unique identifier of an order.<br><br><b>Note</b>: This enumeration value applies only to sales/transactions-related fees. - **PAYMENTS_DISPUTE_ID**: This enumeration value indicates that the ID provided refers to the unique identifier of a payment dispute. - **REFUND_ID**: This enumeration value indicates that the ID provided refers to the unique identifier of a refund. - **LOAN_REPAYMENT_ID**: This enumeration value indicates that the ID provided refers to the unique identifier of a repayment transaction.<br><br><b>Note</b>: This is an externally assigned reference ID. It cannot be used to filter transactions. - **RETURN_ID**: This enumeration value indicates that the ID provided refers to the unique identifier of a return. - **PAYOUT_ID**: This enumeration value indicates that the ID provided refers to the unique identifier of a payout. - **PSNAD_ID**: This enumeration value indicates that the ID provided refers to the unique identifier of a Partial Significantly Not as Described (PSNAD) claim filed against an order.
  */
 export type ReferenceTypeEnum = 'INVOICE' | 'ITEM_ID' | 'ORDER_ID' | 'CASE_ID' | 'CANCELLATION_ID' | 'REFUND_ID' | 'RETURN_ID' | 'PAYMENTS_DISPUTE_ID' | 'PAYOUT_ID' | 'LOAN_REPAYMENT_ID' | 'PSNAD_ID';
@@ -1321,7 +1316,7 @@ export type GetOrderEarningsData = {
         /**
          * This header identifies the seller's eBay marketplace.<br><br>See <a href="/develop/api/sell/request_headers#marketplace-id-values" target="_blank ">Request Headers</a> for the marketplace ID values.<br><br><span class="tablenote"><b>Note:</b> If a marketplace ID value is not provided, the default value of <code>EBAY_US</code> is used.</span>
          */
-        'X-EBAY-C-MARKETPLACE-ID': MarketplaceIdEnum;
+        'X-EBAY-C-MARKETPLACE-ID': string;
     };
     path?: never;
     query?: {
@@ -1381,7 +1376,7 @@ export type GetOrderEarningsByIdData = {
         /**
          * This header identifies the seller's eBay marketplace.<br><br>See <a href="/develop/api/sell/request_headers#marketplace-id-values " target="_blank ">Request Headers</a> for the marketplace ID values.<br><br><span class="tablenote"><b>Note:</b> If a marketplace ID value is not provided, the default value of <code>EBAY_US</code> is used.</span>
          */
-        'X-EBAY-C-MARKETPLACE-ID': MarketplaceIdEnum;
+        'X-EBAY-C-MARKETPLACE-ID': string;
     };
     path: {
         /**
@@ -1433,7 +1428,7 @@ export type GetOrderEarningsSummaryData = {
         /**
          * This header identifies the seller's eBay marketplace.<br><br>See <a href="/develop/api/sell/request_headers#marketplace-id-values " target="_blank ">Request Headers</a> for the marketplace ID values.<br><br><span class="tablenote"><b>Note:</b> If a marketplace ID value is not provided, the default value of <code>EBAY_US</code> is used.</span>
          */
-        'X-EBAY-C-MARKETPLACE-ID': MarketplaceIdEnum;
+        'X-EBAY-C-MARKETPLACE-ID': string;
     };
     path?: never;
     query?: {
@@ -1479,18 +1474,18 @@ export type GetPayoutData = {
     body?: never;
     headers: {
         /**
-         * This header identifies the seller's eBay marketplace.<br><br>See <a href="/develop/api/sell/request_headers#marketplace-id-values" target="_blank ">Request Headers</a> for the marketplace ID values.<br><br><span class="tablenote"><b>Note:</b> If a marketplace ID value is not provided, the default value of <code>EBAY_US</code> is used.</span>
+         * This header identifies the seller's eBay marketplace.<br><br>See <a href="/develop/api/sell/request_headers#marketplace-id-values" target="_blank">Request Headers</a> for the marketplace ID values.<br><br><span class="tablenote"><b>Note:</b> If a marketplace ID value is not provided, the default value of <code>EBAY_US</code> is used.</span>
          */
         'X-EBAY-C-MARKETPLACE-ID': string;
     };
     path: {
         /**
-         * This path parameter is used to specify the unique identifier of the payout being retrieved. <br><br>Use the <a href="/develop/api/sell/finances_api#sell-finances_api-payout-getpayouts">getPayouts</a> method to retrieve payout IDs, or check Seller Hub to get the payout ID.
+         * This path parameter is used to specify the unique identifier of the payout being retrieved.<br><br>Use the <a href="/develop/api/sell/finances_api#sell-finances_api-payout-getpayouts">getPayouts</a> method to retrieve payout IDs, or check Seller Hub to get the payout ID.
          */
-        payout_Id: string;
+        payout_id: string;
     };
     query?: never;
-    url: '/payout/{payout_Id}';
+    url: '/payout/{payout_id}';
 };
 
 export type GetPayoutErrors = {
@@ -1510,7 +1505,7 @@ export type GetPayoutErrors = {
 
 export type GetPayoutResponses = {
     /**
-     * Success
+     * OK
      */
     200: Payout;
 };
@@ -1523,7 +1518,7 @@ export type GetPayoutsData = {
         /**
          * This header identifies the seller's eBay marketplace.<br><br>See <a href="/develop/api/sell/request_headers#marketplace-id-values" target="_blank ">Request Headers</a> for the marketplace ID values.<br><br><span class="tablenote"><b>Note:</b> If a marketplace ID value is not provided, the default value of <code>EBAY_US</code> is used.</span>
          */
-        'X-EBAY-C-MARKETPLACE-ID': MarketplaceIdEnum;
+        'X-EBAY-C-MARKETPLACE-ID': string;
     };
     path?: never;
     query?: {
@@ -1587,7 +1582,7 @@ export type GetPayoutSummaryData = {
         /**
          * This header identifies the seller's eBay marketplace.<br><br>See <a href="/develop/api/sell/request_headers#marketplace-id-values" target="_blank ">Request Headers</a> for the marketplace ID values.<br><br><span class="tablenote"><b>Note:</b> If a marketplace ID value is not provided, the default value of <code>EBAY_US</code> is used.</span>
          */
-        'X-EBAY-C-MARKETPLACE-ID': MarketplaceIdEnum;
+        'X-EBAY-C-MARKETPLACE-ID': string;
     };
     path?: never;
     query?: {
@@ -1635,7 +1630,7 @@ export type GetSellerFundsSummaryData = {
         /**
          * This header identifies the seller's eBay marketplace.<br><br>See <a href="/develop/api/sell/request_headers#marketplace-id-values" target="_blank ">Request Headers</a> for the marketplace ID values.<br><br><span class="tablenote"><b>Note:</b> If a marketplace ID value is not provided, the default value of <code>EBAY_US</code> is used.</span>
          */
-        'X-EBAY-C-MARKETPLACE-ID': MarketplaceIdEnum;
+        'X-EBAY-C-MARKETPLACE-ID': string;
     };
     path?: never;
     query?: never;
@@ -1678,7 +1673,7 @@ export type GetTransactionsData = {
         /**
          * This header identifies the seller's eBay marketplace.<br><br>See <a href="/develop/api/sell/request_headers#marketplace-id-values" target="_blank ">Request Headers</a> for the marketplace ID values.<br><br><span class="tablenote"><b>Note:</b> If a marketplace ID value is not provided, the default value of <code>EBAY_US</code> is used.</span>
          */
-        'X-EBAY-C-MARKETPLACE-ID': MarketplaceIdEnum;
+        'X-EBAY-C-MARKETPLACE-ID': string;
     };
     path?: never;
     query?: {
@@ -1742,7 +1737,7 @@ export type GetTransactionSummaryData = {
         /**
          * This header identifies the seller's eBay marketplace.<br><br>See <a href="/develop/api/sell/request_headers#marketplace-id-values" target="_blank ">Request Headers</a> for the marketplace ID values.<br><br><span class="tablenote"><b>Note:</b> If a marketplace ID value is not provided, the default value of <code>EBAY_US</code> is used.</span>
          */
-        'X-EBAY-C-MARKETPLACE-ID': MarketplaceIdEnum;
+        'X-EBAY-C-MARKETPLACE-ID': string;
     };
     path?: never;
     query: {
@@ -1788,7 +1783,7 @@ export type GetTransferData = {
     body?: never;
     headers: {
         /**
-         * This header identifies the seller's eBay marketplace.<br><br>See <a href="/develop/api/sell/request_headers#marketplace-id-values" target="_blank ">Request Headers</a> for the marketplace ID values.<br><br><span class="tablenote"><b>Note:</b> If a marketplace ID value is not provided, the default value of <code>EBAY_US</code> is used.</span>
+         * This header identifies the seller's eBay marketplace.<br><br>See <a href="/develop/api/sell/request_headers#marketplace-id-values" target="_blank">Request Headers</a> for the marketplace ID values.<br><br><span class="tablenote"><b>Note:</b> If a marketplace ID value is not provided, the default value of <code>EBAY_US</code> is used.</span>
          */
         'X-EBAY-C-MARKETPLACE-ID': string;
     };
@@ -1796,10 +1791,10 @@ export type GetTransferData = {
         /**
          * This path parameter is used to specify the unique identifier of the <code>TRANSFER</code> transaction type you wish to retrieve.<br><br>Use the <a href="/develop/api/sell/finances_api#sell-finances_api-transaction-gettransactions">getTransactions</a> method to retrieve this value by setting the <b>transactionType</b> filter to <code>TRANSFER</code>. The <b>transfer_id</b> value will then be returned in the <b>transaction_id</b> field of the response.
          */
-        transfer_Id: string;
+        transfer_id: string;
     };
     query?: never;
-    url: '/transfer/{transfer_Id}';
+    url: '/transfer/{transfer_id}';
 };
 
 export type GetTransferErrors = {
@@ -1819,7 +1814,7 @@ export type GetTransferErrors = {
 
 export type GetTransferResponses = {
     /**
-     * Success.
+     * OK
      */
     200: Transfer;
 };
@@ -1875,99 +1870,3 @@ export type GetBillingActivitiesResponses = {
 };
 
 export type GetBillingActivitiesResponse = GetBillingActivitiesResponses[keyof GetBillingActivitiesResponses];
-
-export type GetPayout2Data = {
-    body?: never;
-    headers: {
-        /**
-         * This header identifies the seller's eBay marketplace.<br><br>See <a href="/develop/api/sell/request_headers#marketplace-id-values" target="_blank">Request Headers</a> for the marketplace ID values.<br><br><span class="tablenote"><b>Note:</b> If a marketplace ID value is not provided, the default value of <code>EBAY_US</code> is used.</span>
-         */
-        'X-EBAY-C-MARKETPLACE-ID': MarketplaceIdEnum;
-    };
-    path: {
-        /**
-         * This path parameter is used to specify the unique identifier of the payout being retrieved.<br><br>Use the <a href="/develop/api/sell/finances_api#sell-finances_api-payout-getpayouts">getPayouts</a> method to retrieve payout IDs, or check Seller Hub to get the payout ID.
-         */
-        payout_id: string;
-    };
-    query?: never;
-    url: '/payout/{payout_id}';
-};
-
-export type GetPayout2Errors = {
-    /**
-     * Unauthorized
-     */
-    401: Error;
-    /**
-     * Forbidden
-     */
-    403: Error;
-    /**
-     * Not found
-     */
-    404: Error;
-    /**
-     * Internal Server Error
-     */
-    500: Error;
-};
-
-export type GetPayout2Error = GetPayout2Errors[keyof GetPayout2Errors];
-
-export type GetPayout2Responses = {
-    /**
-     * Success
-     */
-    200: Payout;
-};
-
-export type GetPayout2Response = GetPayout2Responses[keyof GetPayout2Responses];
-
-export type GetTransfer2Data = {
-    body?: never;
-    headers: {
-        /**
-         * This header identifies the seller's eBay marketplace.<br><br>See <a href="/develop/api/sell/request_headers#marketplace-id-values" target="_blank">Request Headers</a> for the marketplace ID values.<br><br><span class="tablenote"><b>Note:</b> If a marketplace ID value is not provided, the default value of <code>EBAY_US</code> is used.</span>
-         */
-        'X-EBAY-C-MARKETPLACE-ID': MarketplaceIdEnum;
-    };
-    path: {
-        /**
-         * This path parameter is used to specify the unique identifier of the <code>TRANSFER</code> transaction type you wish to retrieve.<br><br>Use the <a href="/develop/api/sell/finances_api#sell-finances_api-transaction-gettransactions">getTransactions</a> method to retrieve this value by setting the <b>transactionType</b> filter to <code>TRANSFER</code>. The <b>transfer_id</b> value will then be returned in the <b>transaction_id</b> field of the response.
-         */
-        transfer_id: string;
-    };
-    query?: never;
-    url: '/transfer/{transfer_id}';
-};
-
-export type GetTransfer2Errors = {
-    /**
-     * Unauthorized
-     */
-    401: Error;
-    /**
-     * Forbidden
-     */
-    403: Error;
-    /**
-     * Not found
-     */
-    404: Error;
-    /**
-     * Internal Server Error
-     */
-    500: Error;
-};
-
-export type GetTransfer2Error = GetTransfer2Errors[keyof GetTransfer2Errors];
-
-export type GetTransfer2Responses = {
-    /**
-     * Success
-     */
-    200: Transfer;
-};
-
-export type GetTransfer2Response = GetTransfer2Responses[keyof GetTransfer2Responses];
