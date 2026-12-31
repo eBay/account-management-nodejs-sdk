@@ -16,7 +16,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client/index.js';
 import { client } from './client.gen.js';
-import type { GetBillingActivitiesData, GetBillingActivitiesErrors, GetBillingActivitiesResponses, GetOrderEarningsByIdData, GetOrderEarningsByIdErrors, GetOrderEarningsByIdResponses, GetOrderEarningsData, GetOrderEarningsErrors, GetOrderEarningsResponses, GetOrderEarningsSummaryData, GetOrderEarningsSummaryErrors, GetOrderEarningsSummaryResponses, GetPayout2Data, GetPayout2Errors, GetPayout2Responses, GetPayoutData, GetPayoutErrors, GetPayoutResponses, GetPayoutsData, GetPayoutsErrors, GetPayoutsResponses, GetPayoutSummaryData, GetPayoutSummaryErrors, GetPayoutSummaryResponses, GetSellerFundsSummaryData, GetSellerFundsSummaryErrors, GetSellerFundsSummaryResponses, GetTransactionsData, GetTransactionsErrors, GetTransactionsResponses, GetTransactionSummaryData, GetTransactionSummaryErrors, GetTransactionSummaryResponses, GetTransfer2Data, GetTransfer2Errors, GetTransfer2Responses, GetTransferData, GetTransferErrors, GetTransferResponses } from './types.gen.js';
+import type { GetBillingActivitiesData, GetBillingActivitiesErrors, GetBillingActivitiesResponses, GetOrderEarningsByIdData, GetOrderEarningsByIdErrors, GetOrderEarningsByIdResponses, GetOrderEarningsData, GetOrderEarningsErrors, GetOrderEarningsResponses, GetOrderEarningsSummaryData, GetOrderEarningsSummaryErrors, GetOrderEarningsSummaryResponses, GetPayoutData, GetPayoutErrors, GetPayoutResponses, GetPayoutsData, GetPayoutsErrors, GetPayoutsResponses, GetPayoutSummaryData, GetPayoutSummaryErrors, GetPayoutSummaryResponses, GetSellerFundsSummaryData, GetSellerFundsSummaryErrors, GetSellerFundsSummaryResponses, GetTransactionsData, GetTransactionsErrors, GetTransactionsResponses, GetTransactionSummaryData, GetTransactionSummaryErrors, GetTransactionSummaryResponses, GetTransferData, GetTransferErrors, GetTransferResponses } from './types.gen.js';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -88,11 +88,11 @@ export const getOrderEarningsSummary = <ThrowOnError extends boolean = false>(op
  */
 export const getPayout = <ThrowOnError extends boolean = false>(options: Options<GetPayoutData, ThrowOnError>): RequestResult<GetPayoutResponses, GetPayoutErrors, ThrowOnError> => (options.client ?? client).get<GetPayoutResponses, GetPayoutErrors, ThrowOnError>({
     security: [{
-            key: 'api_auth',
+            key: 'oauth2_api_scope_sell_finances',
             scheme: 'bearer',
             type: 'http'
         }],
-    url: '/payout/{payout_Id}',
+    url: '/payout/{payout_id}',
     ...options
 });
 
@@ -165,7 +165,7 @@ export const getTransactions = <ThrowOnError extends boolean = false>(options: O
 });
 
 /**
- * <div class="msgbox_important"><p class="msgbox_importantInDiv" data-mc-autonum="&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;"><span class="autonumber"><span><b><span style="color: #dd1e31;" class="mcFormatColor">Important!</span></b></span></span> Due to EU &amp; UK Payments regulatory requirements, an additional security verification via Digital Signatures is required for certain API calls that are made on behalf of EU/UK sellers, including all <b>Finances API</b> methods. Please refer to <a href="/develop/guides/digital-signatures-for-apis " target="_blank">Digital Signatures for APIs</a> to learn more on the impacted APIs and the process to create signatures to be included in the HTTP payload.</p></div><br><span class="tablenote"><b>Note:</b>  The <b>Finances API</b> does not support <a href="https://www.ebay.com/sellercenter/ebay-for-business/multi-user-account-access" target="_blank">Team Access</a>. Financial information, such as payouts or transactions, is only returned for the user that makes the call. You cannot use any of the methods in this API to return financial information for another user.</span><br>The <b>getTransactionSummary</b> method retrieves cumulative information for monetary transactions. If applicable, the number of payments with a <code>transactionStatus</code> equal to <code>FUNDS_ON_HOLD</code> and the total monetary amount of these on-hold payments are also returned.<br><br><span class="tablenote"><b>Note:</b> For a complete list of transaction types, refer to <a href="/develop/api/sell/finances_api#sell-finances_api-transaction-gettransactions.transactiontypeenum " target="_blank ">TransactionTypeEnum</a>.</span><br>Refer to the <b>filter</b> field for additional information about each filter and its use.<br><br><span class="tablenote"><b>Note:</b> Unless a <code>transactionType</code> filter is used to retrieve a specific type of transaction (e.g., <code>SALE</code>, <code>REFUND</code>, etc.,) the <a href="/develop/api/sell/finances_api#sell-finances_api-transaction-gettransactionsummary.transactionsummaryresponse.creditcount">creditCount</a> and <a href="/develop/api/sell/finances_api#sell-finances_api-transaction-gettransactionsummary.transactionsummaryresponse.creditamount">creditAmount</a> response fields both include <i>order sales</i> and <i>seller credits</i> information. That is, the <b>count</b> and <b>value</b> fields do not distinguish between these two types monetary transactions.</span><br><span class="tablenote"><b>Note:</b> <b>getTransactionSummary</b> will only return data on transactions that occurred less than five years in the past.</span>
+ * <div class="msgbox_important"><p class="msgbox_importantInDiv" data-mc-autonum="&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;"><span class="autonumber"><span><b><span style="color: #dd1e31;" class="mcFormatColor">Important!</span></b></span></span> Due to EU &amp; UK Payments regulatory requirements, an additional security verification via Digital Signatures is required for certain API calls that are made on behalf of EU/UK sellers, including all <b>Finances API</b> methods. Please refer to <a href="/develop/guides/digital-signatures-for-apis " target="_blank">Digital Signatures for APIs</a> to learn more on the impacted APIs and the process to create signatures to be included in the HTTP payload.</p></div><br><span class="tablenote"><b>Note:</b>  The <b>Finances API</b> does not support <a href="https://www.ebay.com/sellercenter/ebay-for-business/multi-user-account-access" target="_blank">Team Access</a>. Financial information, such as payouts or transactions, is only returned for the user that makes the call. You cannot use any of the methods in this API to return financial information for another user.</span><br>The <b>getTransactionSummary</b> method retrieves cumulative information for monetary transactions. If applicable, the number of payments with a <code>transactionStatus</code> equal to <code>FUNDS_ON_HOLD</code> and the total monetary amount of these on-hold payments are also returned.<br><br><span class="tablenote"><b>Note:</b> For a complete list of transaction types, refer to <a href="/develop/api/sell/finances_api#sell-finances_api-transaction-gettransactions.transactiontypeenum " target="_blank ">TransactionTypeEnum</a>.</span><br>Refer to the <b>filter</b> field for additional information about each filter and its use.<br><br><span class="tablenote"><b>Note:</b> Unless a <code>transactionType</code> filter is used to retrieve a specific type of transaction (e.g., <code>SALE</code>, <code>REFUND</code>, etc.,) the <a href="/develop/api/sell/finances_api#sell-finances_api-transaction-gettransactionsummary.transactionsummaryresponse.creditcount">creditCount</a> and <a href="/develop/api/sell/finances_api#sell-finances_api-transaction-gettransactionsummary.transactionsummaryresponse.creditamount">creditAmount</a> response fields both include <i>order sales</i> and <i>seller credits</i> information. That is, the <b>count</b> and <b>value</b> fields do not distinguish between these two types of monetary transactions.</span><br><span class="tablenote"><b>Note:</b> <b>getTransactionSummary</b> will only return data on transactions that occurred less than five years in the past.</span>
  */
 export const getTransactionSummary = <ThrowOnError extends boolean = false>(options: Options<GetTransactionSummaryData, ThrowOnError>): RequestResult<GetTransactionSummaryResponses, GetTransactionSummaryErrors, ThrowOnError> => (options.client ?? client).get<GetTransactionSummaryResponses, GetTransactionSummaryErrors, ThrowOnError>({
     security: [{
@@ -186,11 +186,11 @@ export const getTransactionSummary = <ThrowOnError extends boolean = false>(opti
  */
 export const getTransfer = <ThrowOnError extends boolean = false>(options: Options<GetTransferData, ThrowOnError>): RequestResult<GetTransferResponses, GetTransferErrors, ThrowOnError> => (options.client ?? client).get<GetTransferResponses, GetTransferErrors, ThrowOnError>({
     security: [{
-            key: 'api_auth',
+            key: 'oauth2_api_scope_sell_finances',
             scheme: 'bearer',
             type: 'http'
         }],
-    url: '/transfer/{transfer_Id}',
+    url: '/transfer/{transfer_id}',
     ...options
 });
 
@@ -204,33 +204,5 @@ export const getBillingActivities = <ThrowOnError extends boolean = false>(optio
             type: 'http'
         }],
     url: '/billing_activity',
-    ...options
-});
-
-/**
- * This method retrieves details on a specific seller payout. The unique identifier of the payout is passed in as a path parameter at the end of the call URI.
- *
- */
-export const getPayout2 = <ThrowOnError extends boolean = false>(options: Options<GetPayout2Data, ThrowOnError>): RequestResult<GetPayout2Responses, GetPayout2Errors, ThrowOnError> => (options.client ?? client).get<GetPayout2Responses, GetPayout2Errors, ThrowOnError>({
-    security: [{
-            key: 'oauth2_api_scope_sell_finances',
-            scheme: 'bearer',
-            type: 'http'
-        }],
-    url: '/payout/{payout_id}',
-    ...options
-});
-
-/**
- * This method retrieves detailed information regarding a TRANSFER transaction type. A TRANSFER is a monetary transaction type that involves a seller transferring money to eBay for reimbursement of one or more charges. For example, when a seller reimburses eBay for a buyer refund.
- *
- */
-export const getTransfer2 = <ThrowOnError extends boolean = false>(options: Options<GetTransfer2Data, ThrowOnError>): RequestResult<GetTransfer2Responses, GetTransfer2Errors, ThrowOnError> => (options.client ?? client).get<GetTransfer2Responses, GetTransfer2Errors, ThrowOnError>({
-    security: [{
-            key: 'oauth2_api_scope_sell_finances',
-            scheme: 'bearer',
-            type: 'http'
-        }],
-    url: '/transfer/{transfer_id}',
     ...options
 });

@@ -101,7 +101,7 @@ export class FinancesClient extends GeneratedRestClient<HeyApiClient> {
   }
 
   async getPayout(
-    payoutId: NonNullable<GetPayoutData["path"]>["payout_Id"],
+    payoutId: NonNullable<GetPayoutData["path"]>["payout_id"],
     xEbayCMarketplaceId: NonNullable<GetPayoutData["headers"]>["X-EBAY-C-MARKETPLACE-ID"],
     accessToken?: string,
     requestOptions?: RequestOptions
@@ -109,7 +109,7 @@ export class FinancesClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getPayout({
         client: this.client,
-        path: { payout_Id: payoutId },
+        path: { payout_id: payoutId },
         headers: { ...this.headers(accessToken, requestOptions), "X-EBAY-C-MARKETPLACE-ID": xEbayCMarketplaceId },
       })
     );
@@ -189,7 +189,7 @@ export class FinancesClient extends GeneratedRestClient<HeyApiClient> {
   }
 
   async getTransfer(
-    transferId: NonNullable<GetTransferData["path"]>["transfer_Id"],
+    transferId: NonNullable<GetTransferData["path"]>["transfer_id"],
     xEbayCMarketplaceId: NonNullable<GetTransferData["headers"]>["X-EBAY-C-MARKETPLACE-ID"],
     accessToken?: string,
     requestOptions?: RequestOptions
@@ -197,7 +197,7 @@ export class FinancesClient extends GeneratedRestClient<HeyApiClient> {
     return this.run(() =>
       getTransfer({
         client: this.client,
-        path: { transfer_Id: transferId },
+        path: { transfer_id: transferId },
         headers: { ...this.headers(accessToken, requestOptions), "X-EBAY-C-MARKETPLACE-ID": xEbayCMarketplaceId },
       })
     );
