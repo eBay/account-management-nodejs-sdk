@@ -95,7 +95,7 @@ export type CombinedShippingRule = {
      */
     combinedShippingRuleName?: string;
     /**
-     * This containter defines the additional monetary charge applied for each extra item when multiple items are shipped together.
+     * This container defines the additional monetary charge applied for each extra item when multiple items are shipped together.
      */
     eachAdditionalAmount?: Amount;
     /**
@@ -235,7 +235,7 @@ export type Error = {
      */
     outputRefIds?: Array<string>;
     /**
-     * An array of name/value pairs that describe details the error condition. These are useful when multiple errors are returned.
+     * An array of name/value pairs that describe details of the error condition. These are useful when multiple errors are returned.
      */
     parameters?: Array<ErrorParameter>;
     /**
@@ -274,7 +274,7 @@ export type FlatShippingRuleType = {
  */
 export type GetCombinedShippingRulesPublicApiResponse = {
     /**
-     * This container will show one or more calculated shipping rules set up for that seller on that ebay marketplace.<br><br><span class="tablenote"><b>Note:</b> This will not be returned if a calculated handling rule is not set up for that seller on that eBay marketplace
+     * This container will show one or more calculated shipping rules set up for that seller on that eBay marketplace.<br><br><span class="tablenote"><b>Note:</b> This will not be returned if a calculated handling rule is not set up for that seller on that eBay marketplace
      */
     calculatedHandlingRule?: CalculatedHandlingRuleType;
     /**
@@ -286,7 +286,7 @@ export type GetCombinedShippingRulesPublicApiResponse = {
      */
     combinedDuration?: CombinedPaymentPeriodEnum;
     /**
-     * This container will show one or more flat shipping rules set up for that seller on that ebay marketplace.
+     * This container will show one or more flat shipping rules set up for that seller on that eBay marketplace.
      */
     flatShippingRule?: FlatShippingRuleType;
     /**
@@ -350,7 +350,7 @@ export type GetUserPreferencesResponse = {
      */
     offerGlobalShippingProgramPreference?: boolean;
     /**
-     * This boolean field indicates whether or not the seller is opted into the Out-of-Stock feature. With this feature, a multiple quantity fixed price listing that runs out of stock will be hidden from eBay search but kept alive. Once the sellers add quantity to the listing, the listing will become active and available again.
+     * This boolean field indicates whether or not the seller is opted into the Out-of-Stock feature. With this feature, a multiple quantity fixed price listing that runs out of stock will be hidden from eBay search but kept alive. Once the seller adds quantity to the listing, the listing will become active and available again.
      */
     outOfStockControlPreference?: boolean;
     /**
@@ -506,7 +506,7 @@ export type RateTableDetails = {
      */
     rates: Array<Rate>;
     /**
-     * The rate calculation type provides three methods of calculating the shipping cost based on the seller's selection/input:<ul><li><b>ITEM</b>: Specifies the flat rate shipping cost that buyers in the specified shipping region will pay. When this option is selected, information specified in the rate table overrides all shipping options/costs that are specified at the listing level. Buyers in the specified regions will only see the services provided in the rate table. Buyers in other regions that are not specified in the rate table will see the shipping services associated with the listing.</li><li><b>WEIGHT</b>: Seller can provide minimum shipping cost and an additional shipping cost per pound. The additional cost will be calculated based on the weight the seller provide at the time of listing. Buyers will see the total shipping cost and won’t see these calculations.  Buyers in the specified regions will only see the services provided in the rate table. Buyers in other regions that were not specified in the rate table, will see the shipping services associated with the listing.</li><li><b>SURCHARGE</b>: Lists surcharges for buyers within specified regions, or indicates a flat amount added to the shipping cost specified within an item's listing. Buyers will see only the total shipping cost as well as shipping services associated with the item's listing. If a SURCHARGE is specified in the rate table for certain regions, buyers in those regions will see the (shipping cost + SURCHARGE) total.</li></ul>
+     * The rate calculation type provides three methods of calculating the shipping cost based on the seller's selection/input:<ul><li><b>ITEM</b>: Specifies the flat rate shipping cost that buyers in the specified shipping region will pay. When this option is selected, information specified in the rate table overrides all shipping options/costs that are specified at the listing level. Buyers in the specified regions will only see the services provided in the rate table. Buyers in other regions that are not specified in the rate table will see the shipping services associated with the listing.</li><li><b>WEIGHT</b>: Seller can provide minimum shipping cost and an additional shipping cost per pound. The additional cost will be calculated based on the weight the seller provides at the time of listing. Buyers will see the total shipping cost and won’t see these calculations.  Buyers in the specified regions will only see the services provided in the rate table. Buyers in other regions that were not specified in the rate table will see the shipping services associated with the listing.</li><li><b>SURCHARGE</b>: Lists surcharges for buyers within specified regions, or indicates a flat amount added to the shipping cost specified within an item's listing. Buyers will see only the total shipping cost as well as shipping services associated with the item's listing. If a SURCHARGE is specified in the rate table for certain regions, buyers in those regions will see the (shipping cost + SURCHARGE) total.</li></ul>
      */
     rateTableBasis?: ShippingRateCalculationEnum;
     /**
@@ -558,7 +558,7 @@ export type SellerExcludeShipToLocationPreferencesType = {
 };
 
 /**
- * This container indicates whether or not the seller is opted into Business Policies. If a seller is opted into Business Policies, they must use Payment,Return, and Shipping business policies instead of individual payment, return, and shipping fields.
+ * This container indicates whether or not the seller is opted into Business Policies. If a seller is opted into Business Policies, they must use Payment, Return, and Shipping business policies instead of individual payment, return, and shipping fields.
  */
 export type SellerProfilePreferencesType = {
     /**
@@ -648,7 +648,7 @@ export type UpdatePayoutPercentageRequest = {
 };
 
 /**
- * This type defines a request to update promotional shipping rule.
+ * This type defines a request to update a promotional shipping rule.
  */
 export type UpdatePromotionalShippingRuleRequest = {
     /**
@@ -717,7 +717,7 @@ export type ShippingCategoryEnum = 'ONE_DAY' | 'EXPEDITED' | 'STANDARD' | 'ECONO
 export type ShippingOptionTypeEnum = 'DOMESTIC' | 'INTERNATIONAL';
 
 /**
- * An enum that specifies the how a shipping rate is calculated. | - **ITEM**: Specifies the flat rate shipping cost that buyers in the specified shipping region will pay. - **WEIGHT**: Specifies that the shipping cost is calculated using the weight of the item or items being shipped. - **SURCHARGE**: Specifies a flat amount that is added to the shipping cost specified within an item's listing.
+ * An enum that specifies how a shipping rate is calculated. | - **ITEM**: Specifies the flat rate shipping cost that buyers in the specified shipping region will pay. - **WEIGHT**: Specifies that the shipping cost is calculated using the weight of the item or items being shipped. - **SURCHARGE**: Specifies a flat amount that is added to the shipping cost specified within an item's listing.
  */
 export type ShippingRateCalculationEnum = 'ITEM' | 'WEIGHT' | 'SURCHARGE';
 
@@ -740,7 +740,7 @@ export type SetItemsAwaitingPaymentPreferencesType = {
      */
     autoRelist?: boolean;
     /**
-     * This integer field is included if the seller wishes to set or change the number of business days without payment that must elapse before the line item is cancelled. This is a required field if the optInStatus field is <code>true</code>. </br><b>Note</b>: The supported integer values (representing business days) varies by eBay marketplace.
+     * This integer field is included if the seller wishes to set or change the number of business days without payment that must elapse before the line item is cancelled. This is a required field if the optInStatus field is <code>true</code>. </br><b>Note</b>: The supported integer values (representing business days) vary by eBay marketplace.
      */
     delayBeforeCancellingCommitment?: number;
     /**
@@ -786,7 +786,7 @@ export type SetUserPreferencesRequest = {
      */
     itemsAwaitingPaymentPreferences?: SetItemsAwaitingPaymentPreferencesType;
     /**
-     * This boolean field is included if the seller wishes to toggle the setting that controls whether or not the seller is opted into the Out-of-Stock feature. With this feature, a multiple quantity fixed price listing that runs out of stock will be hidden from eBay search but kept alive. Once the sellers add quantity to the listing, the listing will become active and available again.
+     * This boolean field is included if the seller wishes to toggle the setting that controls whether or not the seller is opted into the Out-of-Stock feature. With this feature, a multiple quantity fixed price listing that runs out of stock will be hidden from eBay search but kept alive. Once the seller adds quantity to the listing, the listing will become active and available again.
      */
     outOfStockControlPreference?: boolean;
     /**
@@ -1217,7 +1217,7 @@ export type UpdateFlatShippingRulesResponse = UpdateFlatShippingRulesResponses[k
 
 export type UpdatePromotionalShippingRuleData = {
     /**
-     * This type is used for updating an existing promotional combined-shipping rules.
+     * This type is used for updating an existing promotional combined-shipping rule.
      */
     body?: UpdatePromotionalShippingRuleRequest;
     headers: {
@@ -1264,7 +1264,7 @@ export type GetUserPreferencesData = {
     path?: never;
     query?: {
         /**
-         * The <b>fieldgroups</b> query parameter specifies the type of seller preferences to retrieve. <br><br>If <b>fieldgroups</b>=<code>ALL</code> or is omitted, all the supported seller preferences are returned. <br><br>To retrieve specific seller preferences, include the <b>fieldgroups</b> parameter and specify one or more values, with each value delimited by a comma. <br><br>For example, <code>fieldgroups = SHIPPING_CARRIER_RATE,COMBINED_PAYMENT</code>. <br><br>The value can be <code>ALL</code> or any combination of the following (comma-separated):<br><code>COMBINED_PAYMENT</code>, <code>DISPATCH_CUTOFF_TIME</code>, <code>EMAIL_SHIPMENT_TRACKING_NUMBER</code>, <code>END_OF_AUCTION_EMAIL</code>, <code>GLOBAL_SHIPPING_PROGRAM</code>, <code>GLOBAL_SHIPPING_PROGRAM_LISTING</code>, <code>ITEMS_AWAITING_PAYMENT</code>, <code>OUT_OF_STOCK_CONTROL SELLER_PROFILE</code>, <code>OVERRIDE_GSP_SERVICE_WITH_INTL_SERVICE</code>, <code>PICKUP_DROPOFF_SELLER</code>, <code>PURCHASE_REMINDER_EMAIL</code>, <code>REQUIRED_SHIP_PHONE_NUMBER</code>, <code>SELLER_EXCLUDE_SHIP_TO_LOCATION</code>, <code>SHIPPING_CARRIER_RATE</code>
+         * The <b>fieldgroups</b> query parameter specifies the type of seller preferences to retrieve. <br><br>If <b>fieldgroups</b>=<code>ALL</code> or is omitted, all the supported seller preferences are returned. <br><br>To retrieve specific seller preferences, include the <b>fieldgroups</b> parameter and specify one or more values, with each value delimited by a comma. <br><br>For example, <code>fieldgroups = SHIPPING_CARRIER_RATE,COMBINED_PAYMENT</code>. <br><br>The value can be <code>ALL</code> or any combination of the following (comma-separated):<br><code>COMBINED_PAYMENT</code>, <code>DISPATCH_CUTOFF_TIME</code>, <code>EMAIL_SHIPMENT_TRACKING_NUMBER</code>, <code>END_OF_AUCTION_EMAIL</code>, <code>GLOBAL_SHIPPING_PROGRAM</code>, <code>GLOBAL_SHIPPING_PROGRAM_LISTING</code>, <code>ITEMS_AWAITING_PAYMENT</code>, <code>OUT_OF_STOCK_CONTROL</code>, <code>SELLER_PROFILE</code>, <code>OVERRIDE_GSP_SERVICE_WITH_INTL_SERVICE</code>, <code>PICKUP_DROPOFF_SELLER</code>, <code>PURCHASE_REMINDER_EMAIL</code>, <code>REQUIRED_SHIP_PHONE_NUMBER</code>, <code>SELLER_EXCLUDE_SHIP_TO_LOCATION</code>, <code>SHIPPING_CARRIER_RATE</code>
          */
         fieldgroups?: string;
     };

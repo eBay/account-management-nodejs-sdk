@@ -43,7 +43,7 @@ export type Amount = {
      */
     currency: CurrencyCodeEnum;
     /**
-     * The exchange rate used for the monetary conversion. This field shows the exchange rate used to convert the dollar value in the <b>value</b> field from the dollar value in the <b>convertedFromValue</b> field.<br><br> For sellers in mainland China, this field shows the exchange rate to convert the dollar value in the <b>value</b> field to the CNY value in the <b>convertedToValue</b> field.<br><br>This field is only returned when eBay does a currency version, and a currency conversion is generally needed if the buyer is viewing, or has purchased an item on an international site. <br><br>This field is only returned if/when currency conversion was applied by eBay.
+     * The exchange rate used for the monetary conversion. This field shows the exchange rate used to convert the dollar value in the <b>value</b> field from the dollar value in the <b>convertedFromValue</b> field.<br><br> For sellers in mainland China, this field shows the exchange rate to convert the dollar value in the <b>value</b> field to the CNY value in the <b>convertedToValue</b> field.<br><br>This field is only returned when eBay does a currency conversion, and a currency conversion is generally needed if the buyer is viewing, or has purchased an item on an international site. <br><br>This field is only returned if/when currency conversion was applied by eBay.
      */
     exchangeRate?: string;
     /**
@@ -188,7 +188,7 @@ export type Charge = {
      */
     chargeNetAmount?: Amount;
     /**
-     * The unique identifier of an Item Not Received (INR) inquiry filed against an order. This field is only applicable and returned if the charge is related to has an INR inquiry filed against the order.
+     * The unique identifier of an Item Not Received (INR) inquiry filed against an order. This field is only applicable and returned if the charge is related to an INR inquiry filed against the order.
      */
     inquiryId?: string;
     /**
@@ -224,7 +224,7 @@ export type DiscountDetail = {
 };
 
 /**
- * This type defines a summarized view of earnings information derived from one order. It defines fields that provides a summarized view of earnings information derived from one order including aggregated financial values for gross amount, expenses, earnings, and refunds.
+ * This type defines a summarized view of earnings information derived from one order. It defines fields that provide a summarized view of earnings information derived from one order including aggregated financial values for gross amount, expenses, earnings, and refunds.
  */
 export type EarningsSummary = {
     /**
@@ -278,7 +278,7 @@ export type Error = {
      */
     outputRefIds?: Array<string>;
     /**
-     * An array of name/value pairs that describe details the error condition. These are useful when multiple errors are returned.
+     * An array of name/value pairs that describe details of the error condition. These are useful when multiple errors are returned.
      */
     parameters?: Array<ErrorParameter>;
     /**
@@ -299,7 +299,7 @@ export type ErrorParameter = {
 };
 
 /**
- * This type defines provides the total expenses associated with an order. Expenses represent cost components that reduce the seller's gross earnings and may include deductions such as marketplace fees, eBay shipping labels, and donations, applied during order processing.
+ * This type provides the total expenses associated with an order. Expenses represent cost components that reduce the seller's gross earnings and may include deductions such as marketplace fees, eBay shipping labels, and donations, applied during order processing.
  */
 export type Expense = {
     /**
@@ -319,13 +319,13 @@ export type Expense = {
      */
     shippingLabels?: Amount;
     /**
-     * This field shows the total expenses including charges and credits associated for one or more orders based on the order creation time period chosen.
+     * This field shows the total expenses including charges and credits associated with one or more orders based on the order creation time period chosen.
      */
     value?: string;
 };
 
 /**
- * This type is used for provide information about a fee that is charged against an order.
+ * This type is used to provide information about a fee that is charged against an order.
  */
 export type Fee = {
     /**
@@ -402,7 +402,7 @@ export type FundingSource = {
 };
 
 /**
- * This type defines the earnings details for a single order. It includes information associated with the order, such as an informatiuon about the buyer, an order summary, and an order earnings summary.
+ * This type defines the earnings details for a single order. It includes information associated with the order, such as information about the buyer, an order summary, and an order earnings summary.
  */
 export type OrderEarning = {
     /**
@@ -612,7 +612,7 @@ export type Payout = {
 };
 
 /**
- * This type provide payout details for a split-payout case. This type is only applicable for split payouts.
+ * This type provides payout details for a split-payout case. This type is only applicable for split payouts.
  */
 export type PayoutDetails = {
     /**
@@ -796,7 +796,7 @@ export type Tax = {
 };
 
 /**
- * This enumerated type lists the type of taxes that can be charged against monetary transactions. | - **VAT**: VAT is Value-Added Tax.
+ * This enumerated type lists the types of taxes that can be charged against monetary transactions. | - **VAT**: VAT is Value-Added Tax.
  */
 export type TaxTypeEnum = 'VAT';
 
@@ -835,7 +835,7 @@ export type Transactions = {
      */
     prev?: string;
     /**
-     * This integer value is the total amount of monetary transactions in the result set based on the current input criteria. Based on the total number of monetary transactions that match the criteria, and on the <strong>limit</strong> and <strong>offset</strong> values, there may be additional pages in the results set.
+     * This integer value is the total number of monetary transactions in the result set based on the current input criteria. Based on the total number of monetary transactions that match the criteria, and on the <strong>limit</strong> and <strong>offset</strong> values, there may be additional pages in the results set.
      */
     total: number;
     /**
@@ -895,11 +895,6 @@ export type TransferDetail = {
  * - **REQUEST**: Indicates that the error is caused by an invalid or missing value in the request.
  */
 export type ErrorCategoryEnum = 'APPLICATION' | 'BUSINESS' | 'REQUEST';
-
-/**
- * Defines the list of valid eBay marketplaces.
- */
-export type MarketplaceIdEnum = 'EBAY_US' | 'EBAY_CA' | 'EBAY_GB' | 'EBAY_AU' | 'EBAY_AT' | 'EBAY_BE' | 'EBAY_DE' | 'EBAY_IT' | 'EBAY_NL' | 'EBAY_ES' | 'EBAY_CH' | 'EBAY_TW' | 'EBAY_CZ' | 'EBAY_DK' | 'EBAY_FI' | 'EBAY_FR' | 'EBAY_GR' | 'EBAY_HK' | 'EBAY_HU' | 'EBAY_IN' | 'EBAY_ID' | 'EBAY_IE' | 'EBAY_IL' | 'EBAY_MY' | 'EBAY_NZ' | 'EBAY_NO' | 'EBAY_PH' | 'EBAY_PL' | 'EBAY_PT' | 'EBAY_PR' | 'EBAY_RU' | 'EBAY_SG' | 'EBAY_ZA' | 'EBAY_SE' | 'EBAY_TH' | 'EBAY_VN' | 'EBAY_CN' | 'EBAY_JP' | 'EBAY_PE' | 'EBAY_MOTORS_US';
 
 /**
  * An enumerated type that identifies the type of reference ID provided. | - **CANCELLATION_ID**: This enumeration value indicates that the ID provided refers to the unique identifier of a cancellation. - **CASE_ID**: This enumeration value indicates that the ID provided refers to the unique identifier of a case. - **INVOICE**: This enumeration value indicates that the ID provided refers to the unique identifier of an invoice. It indicates that the seller will be billed by invoice, and fees will not be deducted from the payout.<br><br><b>Note</b>: This enumeration value applies only to <code>NON_SALE_CHARGE transactions</code>. - **ITEM_ID**: This enumeration value indicates that the ID provided refers to the unique identifier of an item. It is used to identify listing-related fees.<br><br><b>Note</b>: This enumeration value applies only to NON_SALE_CHARGE transactions. - **ORDER_ID**: This enumeration value indicates that the ID provided refers to the unique identifier of an order.<br><br><b>Note</b>: This enumeration value applies only to sales/transactions-related fees. - **PAYMENTS_DISPUTE_ID**: This enumeration value indicates that the ID provided refers to the unique identifier of a payment dispute. - **REFUND_ID**: This enumeration value indicates that the ID provided refers to the unique identifier of a refund. - **LOAN_REPAYMENT_ID**: This enumeration value indicates that the ID provided refers to the unique identifier of a repayment transaction.<br><br><b>Note</b>: This is an externally assigned reference ID. It cannot be used to filter transactions. - **RETURN_ID**: This enumeration value indicates that the ID provided refers to the unique identifier of a return. - **PAYOUT_ID**: This enumeration value indicates that the ID provided refers to the unique identifier of a payout. - **PSNAD_ID**: This enumeration value indicates that the ID provided refers to the unique identifier of a Partial Significantly Not as Described (PSNAD) claim filed against an order.
@@ -1067,7 +1062,7 @@ export type ReferenceTypeEnum = 'INVOICE' | 'ITEM_ID' | 'ORDER_ID' | 'CASE_ID' |
 export type CurrencyCodeEnum = 'AED' | 'AFN' | 'ALL' | 'AMD' | 'AOA' | 'ARS' | 'AWG' | 'AZN' | 'BAM' | 'BBD' | 'BDT' | 'BGN' | 'BHD' | 'BIF' | 'BMD' | 'BND' | 'BOB' | 'BRL' | 'BSD' | 'BTN' | 'BWP' | 'BYR' | 'BZD' | 'CAD' | 'CDF' | 'CLP' | 'CNY' | 'COP' | 'CRC' | 'CUP' | 'CVE' | 'CZK' | 'DJF' | 'DOP' | 'DZD' | 'EGP' | 'ERN' | 'ETB' | 'FJD' | 'FKP' | 'GEL' | 'GHS' | 'GIP' | 'DKK' | 'GMD' | 'GNF' | 'GTQ' | 'GYD' | 'HKD' | 'HNL' | 'HRK' | 'HTG' | 'HUF' | 'IDR' | 'INR' | 'IQD' | 'IRR' | 'ISK' | 'GBP' | 'JMD' | 'JOD' | 'JPY' | 'KES' | 'KGS' | 'KHR' | 'KMF' | 'KPW' | 'KRW' | 'KWD' | 'KYD' | 'KZT' | 'LAK' | 'LBP' | 'CHF' | 'LKR' | 'LRD' | 'LSL' | 'LTL' | 'LYD' | 'MAD' | 'MDL' | 'MGA' | 'MKD' | 'MMK' | 'MNT' | 'MOP' | 'MRO' | 'XCD' | 'MUR' | 'MVR' | 'MWK' | 'MXN' | 'MYR' | 'MZN' | 'NAD' | 'NGN' | 'NIO' | 'NPR' | 'OMR' | 'PAB' | 'PEN' | 'XPF' | 'PGK' | 'PHP' | 'PKR' | 'PLN' | 'ILS' | 'PYG' | 'QAR' | 'RON' | 'RSD' | 'RUB' | 'RWF' | 'SAR' | 'SBD' | 'SCR' | 'SDG' | 'SEK' | 'SGD' | 'SHP' | 'NOK' | 'SLL' | 'SOS' | 'SRD' | 'STD' | 'ANG' | 'SYP' | 'SZL' | 'XAF' | 'XOF' | 'THB' | 'TJS' | 'NZD' | 'TMT' | 'TND' | 'TOP' | 'TRY' | 'TTD' | 'AUD' | 'TWD' | 'TZS' | 'UAH' | 'UGX' | 'USD' | 'UYU' | 'UZS' | 'VEF' | 'VND' | 'VUV' | 'WST' | 'YER' | 'EUR' | 'ZAR' | 'ZMW' | 'ZWL';
 
 /**
- * This enumerated type shows the fees that are automatically deducted from seller payouts. | - **BELOW_STANDARD_FEE**: This fee is charged to Below Standard sellers in addition to the <code>FINAL_VALUE_FEE</code>, and is based on a percentage of the order line item cost. - **BELOW_STANDARD_SHIPPING_FEE**: This fee is charged to Below Standard sellers in addition to the <code>FINAL_VALUE_FEE</code>, and is based on a percentage of the shipping cost for an order line item.<br><br><b>Note</b>: This fee is bundled with the <code>BELOW_STANDARD_FEE</code> and not returned separately. - **FINAL_VALUE_FEE_FIXED_PER_ORDER**: This fee is a fixed-cost fee charged by eBay for every order (regardless of how many line items are in the order). This fee can vary by country. - **FINAL_VALUE_FEE**: This final value fee is charged to Above Standard and Top-rated sellers, and is based on a percentage of the order line item cost. The percentage varies by eBay category. - **INTERNATIONAL_FEE**: This fee is an international fee associated with an order line item if the seller's eBay registered address country is different than the buyer's registered address or delivery address. This fee is calculated as a percentage of the total amount of the order line item. - **HIGH_ITEM_NOT_AS_DESCRIBED_FEE**: This fee may apply if a seller has a high number of 'not as described' claims, and is based on a percentage of the order line item cost. - **HIGH_ITEM_NOT_AS_DESCRIBED_SHIPPING_FEE**: This fee may apply if a seller has a high number of 'not as described' claims, and is based on a percentage of the shipping cost for the order line item.<br><br><b>Note</b>: This fee is bundled with the <code>HIGH_ITEM_NOT_AS_DESCRIBED_FEE</code> and not returned separately. - **PAYMENT_PROCESSING_FEE**: This is a payment processing fee charged for each order.<br><br><b>Note</b>: This fee is bundled with the <code>FINAL_VALUE_FEE_FIXED_PER_ORDER</code> and not returned separately. - **FINAL_VALUE_SHIPPING_FEE**: This final value fee is charged to Above Standard and Top-rated sellers, and is based on a percentage of the shipping cost for the order line item. The percentage varies by eBay category.<br><br><b>Note</b>: This fee is bundled with the <code>FINAL_VALUE_FEE</code> and not returned separately. - **INSERTION_FEE**: This enumeration value indicates that the account entry is an insertion fee for a listing. - **BOLD_FEE**: This enumeration value indicates that the account entry is a listing upgrade fee or credit for a listing title in boldface font. - **FINANCE_FEE**: This enumeration value indicates that the account entry is a finance charge to the user's account. - **CATEGORY_FEATURED_FEE**: This enumeration value indicates that the account entry is a credit for a listing upgrade fee for featuring the listing on an eBay category page relevant to the item.<br><br><b>Note</b>: This feature is no longer available to most marketplaces and sellers. - **NSFCHECK_FEE**: This enumeration value indicates that the account entry is a fee charged by eBay when the seller's check does not clear due to insufficient funds. - **PROMOTIONAL_CREDIT**: This enumeration value indicates that the account entry is a promotional credit issued by eBay. - **GALLERY_FEE**: This enumeration value indicates that the account entry is a fee charged or credit issued by eBay for listing an item in the Picture Gallery. - **FEATURED_GALLERY_FEE**: This enumeration value indicates that the account entry is a fee charged or credit issued by eBay for listing an item in the Featured section at the top of the Picture Gallery page. - **RESERVE_PRICE_FEE**: This enumeration value indicates that the account entry is a fee charged or a credit refunded to the seller for a reserve price that was set for an auction listing. - **IPIXPHOTO_FEE**: This enumeration value is no longer applicable as the iPix photo feature is no longer available on any eBay marketplace. - **LARGE_PICTURE_FEE**: This enumeration value indicates that the account entry is a fee charged by eBay for a super-sized picture in a listing. - **EBAY_STORE_SUBSCRIPTION_FEE**: This enumeration value indicates that the account entry is a monthly subscription fee charged or a credit issued toward the user's eBay Store. - **BUY_IT_NOW_FEE**: This enumeration value indicates that the account entry is a fee charged or a credit issued by eBay if the seller uses the 'Buy It Now' feature on an auction listing. - **SUBTITLE_FEE**: This enumeration value indicates the account entry is a fee charged to the seller for adding a subtitle to a listing or a credit issued from eBay. - **INTERNATIONAL_LISTING_FEE**: This enumeration value indicates that the account entry is a 'cross-border trade' fee or credit. - **PRO_PACK_BUNDLE_FEE**: This enumeration value indicates the account entry is a credit towards the fee charged to the seller for using the Pro Pack Bundle feature pack. - **MARKETPLACE_RESEARCH_PRO_SUBSCRIPTION_FEE**: This enumeration value indicates that the account entry is a fee or a credit toward a fee for a Terapeak Research pro subscription. - **VEHICLE_LOCAL_SUBSCRIPTION_FEE**: This enumeration value indicates that the account entry is a monthly subscription fee or a credit toward a monthly subscription fee charged for a National Vehicle subscription. - **VEHICLE_LOCAL_INSERTION_FEE**: This enumeration value indicates that the account entry is an insertion fee or a credit for a Motors local listing. - **VALUE_PACK_BUNDLE_FEE**: This enumeration value indicates the account entry is a fee charged or a credit towards the fee charged by eBay to the seller for using the Value Pack Bundle feature pack. - **PRO_PACK_PLUS_BUNDLE_FEE**: This enumeration value indicates the account entry is a fee charged by eBay to the seller for using the Pro Pack Plus Bundle feature pack. - **GALLERY_PLUS_FEE**: This enumeration value indicates that the account entry is a fee charged or a credit towards a fee charged by eBay for listing an item with the Gallery Plus feature. - **EBAY_MOTORS_PRO_FEE**: This enumeration value indicates that the account entry is an eBay Motors Pro fee or a credit towards an eBay Motors Pro fee. Applies to eBay Motors Pro registered dealers only. - **PRIVATE_LISTING_FEE**: This enumeration value indicates that the account entry is a fee for a private listing or a credit towards a fee charged. - **AUCTION_END_EARLY_FEE**: This enumeration value indicates that the account entry is a fee charged to the seller's account if the seller ends an auction (with bids) early. - **STORE_SUBSCRIPTION_EARLY_TERMINATION_FEE**: This enumeration value indicates that the account entry is a fee charged or a credit toward a fee charged for early termination of an eBay Stores subscription. - **AD_FEE**: This enumeration value indicates that the account entry is a fee charged or a credit issued for an Ad on eBay. - **EBAY_PLUS_SUBSCRIPTION_FEE**: This enumeration value indicates that the account entry is an annual subscription fee charged a credit toward an annual subscription fee for an eBay Plus subscription. - **VEHICLE_SUBSCRIPTION_FEE**: This enumeration value indicates that the account entry is a monthly subscription fee charged a credit toward a monthly subscription fee for a National Vehicle subscription. - **CO_FUNDING_COUPON_FEE**: This enumeration value indicates that eBay is billing the seller or giving credit to the seller for a co-funding charge. - **PAYMENT_DISPUTE_FEE**: This enumeration value indicates the credit is a charge or a seller reimbursement for an eBay payment dispute fee. - **PREMIUM_AD_FEES**: This enumeration value indicates the invoice charged or the credit issued was for a Premium Ad Fee. - **VEHICLES_BASIC_PACKAGE_FEE**: This enumeration value indicates the invoice charged or the credit issued was for a Vehicles Listing Basic Package fee. - **VEHICLES_PLUS_PACKAGE_FEE**: This enumeration value indicates the invoice charged or the credit issued was for a Vehicles Listing Plus Package fee. - **VEHICLES_PREMIUM_PACKAGE_FEE**: This enumeration value indicates the invoice charged or the credit issued was for a Vehicles Listing Premium Package fee. - **DEPOSIT_PROCESSING_FEE**: This fee is charged to a seller when they sell a motor vehicle and require a deposit from the buyer. - **EXPRESS_PAYOUT_FEE**: This is the fee charged by eBay when a seller requests a payout through a debit card.<br><br><b>Note</b>: If the requested payout to a debit card fails, the <code>EXPRESS_PAYOUT_FEE</code> will be credited back to the seller's account. - **TAX_DEDUCTION_AT_SOURCE**: This enumeration value indicates the account entry is the tax amount automatically deducted from a seller's payout. - **INCOME_TAX_WITHHOLDING**: This enumeration value indicates the account entry is the required income tax amount deducted from a seller's payout. - **VAT_WITHHOLDING**: This enumeration value indicates that the account entry is the required VAT amount deducted from the seller's payout. - **BANK_PAYOUT_FEE**: This enumeration value indicates that a fee is charged by eBay when a seller requests a payout through a bank account.<br><br><b>Note</b>: <code>BANK_PAYOUT_FEE</code> is only applicable for CNY sellers and when the <b>payoutInstrumentType</b> is <code>BANK</code>. - **CHARITY_DONATION**: This enumeration value indicates the charitable donations against a sale. - **REGULATORY_OPERATING_FEE**: This enumeration value indicates that a fee is charged by eBay to cover the costs associated with complying with regulatory requirements in specific marketplaces. - **OTHER_FEES**: This enumeration value may be returned if the fee type cannot be determined, or has not been classified.
+ * This enumerated type shows the fees that are automatically deducted from seller payouts. | - **BELOW_STANDARD_FEE**: This fee is charged to Below Standard sellers in addition to the <code>FINAL_VALUE_FEE</code>, and is based on a percentage of the order line item cost. - **BELOW_STANDARD_SHIPPING_FEE**: This fee is charged to Below Standard sellers in addition to the <code>FINAL_VALUE_FEE</code>, and is based on a percentage of the shipping cost for an order line item.<br><br><b>Note</b>: This fee is bundled with the <code>BELOW_STANDARD_FEE</code> and not returned separately. - **FINAL_VALUE_FEE_FIXED_PER_ORDER**: This fee is a fixed-cost fee charged by eBay for every order (regardless of how many line items are in the order). This fee can vary by country. - **FINAL_VALUE_FEE**: This final value fee is charged to Above Standard and Top-rated sellers, and is based on a percentage of the order line item cost. The percentage varies by eBay category. - **INTERNATIONAL_FEE**: This fee is an international fee associated with an order line item if the seller's eBay registered address country is different than the buyer's registered address or delivery address. This fee is calculated as a percentage of the total amount of the order line item. - **HIGH_ITEM_NOT_AS_DESCRIBED_FEE**: This fee may apply if a seller has a high number of 'not as described' claims, and is based on a percentage of the order line item cost. - **HIGH_ITEM_NOT_AS_DESCRIBED_SHIPPING_FEE**: This fee may apply if a seller has a high number of 'not as described' claims, and is based on a percentage of the shipping cost for the order line item.<br><br><b>Note</b>: This fee is bundled with the <code>HIGH_ITEM_NOT_AS_DESCRIBED_FEE</code> and not returned separately. - **PAYMENT_PROCESSING_FEE**: This is a payment processing fee charged for each order.<br><br><b>Note</b>: This fee is bundled with the <code>FINAL_VALUE_FEE_FIXED_PER_ORDER</code> and not returned separately. - **FINAL_VALUE_SHIPPING_FEE**: This final value fee is charged to Above Standard and Top-rated sellers, and is based on a percentage of the shipping cost for the order line item. The percentage varies by eBay category.<br><br><b>Note</b>: This fee is bundled with the <code>FINAL_VALUE_FEE</code> and not returned separately. - **INSERTION_FEE**: This enumeration value indicates that the account entry is an insertion fee for a listing. - **BOLD_FEE**: This enumeration value indicates that the account entry is a listing upgrade fee or credit for a listing title in boldface font. - **FINANCE_FEE**: This enumeration value indicates that the account entry is a finance charge to the user's account. - **CATEGORY_FEATURED_FEE**: This enumeration value indicates that the account entry is a credit for a listing upgrade fee for featuring the listing on an eBay category page relevant to the item.<br><br><b>Note</b>: This feature is no longer available to most marketplaces and sellers. - **NSFCHECK_FEE**: This enumeration value indicates that the account entry is a fee charged by eBay when the seller's check does not clear due to insufficient funds. - **PROMOTIONAL_CREDIT**: This enumeration value indicates that the account entry is a promotional credit issued by eBay. - **GALLERY_FEE**: This enumeration value indicates that the account entry is a fee charged or credit issued by eBay for listing an item in the Picture Gallery. - **FEATURED_GALLERY_FEE**: This enumeration value indicates that the account entry is a fee charged or credit issued by eBay for listing an item in the Featured section at the top of the Picture Gallery page. - **RESERVE_PRICE_FEE**: This enumeration value indicates that the account entry is a fee charged or a credit refunded to the seller for a reserve price that was set for an auction listing. - **IPIXPHOTO_FEE**: This enumeration value is no longer applicable as the iPix photo feature is no longer available on any eBay marketplace. - **LARGE_PICTURE_FEE**: This enumeration value indicates that the account entry is a fee charged by eBay for a super-sized picture in a listing. - **EBAY_STORE_SUBSCRIPTION_FEE**: This enumeration value indicates that the account entry is a monthly subscription fee charged or a credit issued toward the user's eBay Store. - **BUY_IT_NOW_FEE**: This enumeration value indicates that the account entry is a fee charged or a credit issued by eBay if the seller uses the 'Buy It Now' feature on an auction listing. - **SUBTITLE_FEE**: This enumeration value indicates the account entry is a fee charged to the seller for adding a subtitle to a listing or a credit issued from eBay. - **INTERNATIONAL_LISTING_FEE**: This enumeration value indicates that the account entry is a 'cross-border trade' fee or credit. - **PRO_PACK_BUNDLE_FEE**: This enumeration value indicates the account entry is a credit towards the fee charged to the seller for using the Pro Pack Bundle feature pack. - **MARKETPLACE_RESEARCH_PRO_SUBSCRIPTION_FEE**: This enumeration value indicates that the account entry is a fee or a credit toward a fee for a Terapeak Research pro subscription. - **VEHICLE_LOCAL_SUBSCRIPTION_FEE**: This enumeration value indicates that the account entry is a monthly subscription fee or a credit toward a monthly subscription fee charged for a National Vehicle subscription. - **VEHICLE_LOCAL_INSERTION_FEE**: This enumeration value indicates that the account entry is an insertion fee or a credit for a Motors local listing. - **VALUE_PACK_BUNDLE_FEE**: This enumeration value indicates the account entry is a fee charged or a credit towards the fee charged by eBay to the seller for using the Value Pack Bundle feature pack. - **PRO_PACK_PLUS_BUNDLE_FEE**: This enumeration value indicates the account entry is a fee charged by eBay to the seller for using the Pro Pack Plus Bundle feature pack. - **GALLERY_PLUS_FEE**: This enumeration value indicates that the account entry is a fee charged or a credit towards a fee charged by eBay for listing an item with the Gallery Plus feature. - **EBAY_MOTORS_PRO_FEE**: This enumeration value indicates that the account entry is an eBay Motors Pro fee or a credit towards an eBay Motors Pro fee. Applies to eBay Motors Pro registered dealers only. - **PRIVATE_LISTING_FEE**: This enumeration value indicates that the account entry is a fee for a private listing or a credit towards a fee charged. - **AUCTION_END_EARLY_FEE**: This enumeration value indicates that the account entry is a fee charged to the seller's account if the seller ends an auction (with bids) early. - **STORE_SUBSCRIPTION_EARLY_TERMINATION_FEE**: This enumeration value indicates that the account entry is a fee charged or a credit toward a fee charged for early termination of an eBay Stores subscription. - **AD_FEE**: This enumeration value indicates that the account entry is a fee charged or a credit issued for an Ad on eBay. - **EBAY_PLUS_SUBSCRIPTION_FEE**: This enumeration value indicates that the account entry is an annual subscription fee charged or a credit toward an annual subscription fee for an eBay Plus subscription. - **VEHICLE_SUBSCRIPTION_FEE**: This enumeration value indicates that the account entry is a monthly subscription fee charged or a credit toward a monthly subscription fee for a National Vehicle subscription. - **CO_FUNDING_COUPON_FEE**: This enumeration value indicates that eBay is billing the seller or giving credit to the seller for a co-funding charge. - **PAYMENT_DISPUTE_FEE**: This enumeration value indicates the credit is a charge or a seller reimbursement for an eBay payment dispute fee. - **PREMIUM_AD_FEES**: This enumeration value indicates the invoice charged or the credit issued was for a Premium Ad Fee. - **VEHICLES_BASIC_PACKAGE_FEE**: This enumeration value indicates the invoice charged or the credit issued was for a Vehicles Listing Basic Package fee. - **VEHICLES_PLUS_PACKAGE_FEE**: This enumeration value indicates the invoice charged or the credit issued was for a Vehicles Listing Plus Package fee. - **VEHICLES_PREMIUM_PACKAGE_FEE**: This enumeration value indicates the invoice charged or the credit issued was for a Vehicles Listing Premium Package fee. - **DEPOSIT_PROCESSING_FEE**: This fee is charged to a seller when they sell a motor vehicle and require a deposit from the buyer. - **EXPRESS_PAYOUT_FEE**: This is the fee charged by eBay when a seller requests a payout through a debit card.<br><br><b>Note</b>: If the requested payout to a debit card fails, the <code>EXPRESS_PAYOUT_FEE</code> will be credited back to the seller's account. - **TAX_DEDUCTION_AT_SOURCE**: This enumeration value indicates the account entry is the tax amount automatically deducted from a seller's payout. - **INCOME_TAX_WITHHOLDING**: This enumeration value indicates the account entry is the required income tax amount deducted from a seller's payout. - **VAT_WITHHOLDING**: This enumeration value indicates that the account entry is the required VAT amount deducted from the seller's payout. - **BANK_PAYOUT_FEE**: This enumeration value indicates that a fee is charged by eBay when a seller requests a payout through a bank account.<br><br><b>Note</b>: <code>BANK_PAYOUT_FEE</code> is only applicable for CNY sellers and when the <b>payoutInstrumentType</b> is <code>BANK</code>. - **CHARITY_DONATION**: This enumeration value indicates the charitable donations against a sale. - **REGULATORY_OPERATING_FEE**: This enumeration value indicates that a fee is charged by eBay to cover the costs associated with complying with regulatory requirements in specific marketplaces. - **OTHER_FEES**: This enumeration value may be returned if the fee type cannot be determined, or has not been classified.
  */
 export type FeeTypeEnum = 'BELOW_STANDARD_FEE' | 'BELOW_STANDARD_SHIPPING_FEE' | 'FINAL_VALUE_FEE_FIXED_PER_ORDER' | 'FINAL_VALUE_FEE' | 'INTERNATIONAL_FEE' | 'HIGH_ITEM_NOT_AS_DESCRIBED_FEE' | 'HIGH_ITEM_NOT_AS_DESCRIBED_SHIPPING_FEE' | 'PAYMENT_PROCESSING_FEE' | 'FINAL_VALUE_SHIPPING_FEE' | 'INSERTION_FEE' | 'BOLD_FEE' | 'FINANCE_FEE' | 'CATEGORY_FEATURED_FEE' | 'NSFCHECK_FEE' | 'PROMOTIONAL_CREDIT' | 'GALLERY_FEE' | 'FEATURED_GALLERY_FEE' | 'RESERVE_PRICE_FEE' | 'IPIXPHOTO_FEE' | 'LARGE_PICTURE_FEE' | 'EBAY_STORE_SUBSCRIPTION_FEE' | 'BUY_IT_NOW_FEE' | 'SUBTITLE_FEE' | 'INTERNATIONAL_LISTING_FEE' | 'PRO_PACK_BUNDLE_FEE' | 'MARKETPLACE_RESEARCH_PRO_SUBSCRIPTION_FEE' | 'VEHICLE_LOCAL_SUBSCRIPTION_FEE' | 'VEHICLE_LOCAL_INSERTION_FEE' | 'VALUE_PACK_BUNDLE_FEE' | 'PRO_PACK_PLUS_BUNDLE_FEE' | 'GALLERY_PLUS_FEE' | 'EBAY_MOTORS_PRO_FEE' | 'PRIVATE_LISTING_FEE' | 'AUCTION_END_EARLY_FEE' | 'STORE_SUBSCRIPTION_EARLY_TERMINATION_FEE' | 'AD_FEE' | 'EBAY_PLUS_SUBSCRIPTION_FEE' | 'VEHICLE_SUBSCRIPTION_FEE' | 'CO_FUNDING_COUPON_FEE' | 'PAYMENT_DISPUTE_FEE' | 'PREMIUM_AD_FEES' | 'VEHICLES_BASIC_PACKAGE_FEE' | 'VEHICLES_PLUS_PACKAGE_FEE' | 'VEHICLES_PREMIUM_PACKAGE_FEE' | 'DEPOSIT_PROCESSING_FEE' | 'EXPRESS_PAYOUT_FEE' | 'TAX_DEDUCTION_AT_SOURCE' | 'INCOME_TAX_WITHHOLDING' | 'VAT_WITHHOLDING' | 'BANK_PAYOUT_FEE' | 'CHARITY_DONATION' | 'REGULATORY_OPERATING_FEE' | 'OTHER_FEES';
 
@@ -1144,7 +1139,7 @@ export type Transaction = {
      */
     transactionDate: string;
     /**
-     * This field, when combined with the <a href="#response.transactions.transactionType" >transactionType</a> field, provide a unique identifier of the monetary transaction.
+     * This field, when combined with the <a href="#response.transactions.transactionType" >transactionType</a> field, provides a unique identifier of the monetary transaction.
      */
     transactionId: string;
     /**
@@ -1170,7 +1165,7 @@ export type Transaction = {
  */
 export type TransactionSummaryResponse = {
     /**
-     * Total adjustment amount for given payee within a specified period.
+     * Total adjustment amount for a given payee within a specified period.
      */
     adjustmentAmount?: Amount;
     /**
@@ -1178,11 +1173,11 @@ export type TransactionSummaryResponse = {
      */
     adjustmentBookingEntry?: BookingEntryEnum;
     /**
-     * Total adjustment count for given payee within a specified period.
+     * Total adjustment count for a given payee within a specified period.
      */
     adjustmentCount?: number;
     /**
-     * The total balance transfer amount for given payee within the specified period.
+     * The total balance transfer amount for a given payee within the specified period.
      */
     balanceTransferAmount?: Amount;
     /**
@@ -1190,7 +1185,7 @@ export type TransactionSummaryResponse = {
      */
     balanceTransferBookingEntry?: BookingEntryEnum;
     /**
-     * The total balance transfer count for given payee within the specified period.
+     * The total balance transfer count for a given payee within the specified period.
      */
     balanceTransferCount?: number;
     /**
@@ -1218,11 +1213,11 @@ export type TransactionSummaryResponse = {
      */
     disputeCount?: number;
     /**
-     * The sum of all <code>LOAN_REPAYMENT</code> transactions (i.e., debit and credit,) that match the input criteria.
+     * The sum of all <code>LOAN_REPAYMENT</code> transactions (i.e., debit and credit) that match the input criteria.
      */
     loanRepaymentAmount?: Amount;
     /**
-     * The enumeration value indicates whether the <code>loanRepaymentAmount</code> is a <code>DEBIT</code> against, or a <code>CREDIT</code> to, the sellers's account.
+     * The enumeration value indicates whether the <code>loanRepaymentAmount</code> is a <code>DEBIT</code> against, or a <code>CREDIT</code> to, the seller's account.
      */
     loanRepaymentBookingEntry?: BookingEntryEnum;
     /**
@@ -1230,7 +1225,7 @@ export type TransactionSummaryResponse = {
      */
     loanRepaymentCount?: number;
     /**
-     * The total non-sale charge amount for given payee within a specified period.
+     * The total non-sale charge amount for a given payee within a specified period.
      */
     nonSaleChargeAmount?: Amount;
     /**
@@ -1238,7 +1233,7 @@ export type TransactionSummaryResponse = {
      */
     nonSaleChargeBookingEntry?: BookingEntryEnum;
     /**
-     * The total non-sale charge count for given payee within a specified period.
+     * The total non-sale charge count for a given payee within a specified period.
      */
     nonSaleChargeCount?: number;
     /**
@@ -1321,7 +1316,7 @@ export type GetOrderEarningsData = {
         /**
          * This header identifies the seller's eBay marketplace.<br><br>See <a href="/develop/api/sell/request_headers#marketplace-id-values" target="_blank ">Request Headers</a> for the marketplace ID values.<br><br><span class="tablenote"><b>Note:</b> If a marketplace ID value is not provided, the default value of <code>EBAY_US</code> is used.</span>
          */
-        'X-EBAY-C-MARKETPLACE-ID': MarketplaceIdEnum;
+        'X-EBAY-C-MARKETPLACE-ID': string;
     };
     path?: never;
     query?: {
@@ -1338,7 +1333,7 @@ export type GetOrderEarningsData = {
          */
         filter?: Array<string>;
         /**
-         * Sort order for a collection of resources. Available value: orderCreationDate For implementation help, refer to eBay API documentation at https://developer.ebay.com/api-docs/sell/finances/types/sqa:SortField
+         * Sort order for a collection of resources. Available value: orderCreationDate. For implementation help, refer to eBay API documentation at https://developer.ebay.com/api-docs/sell/finances/types/sqa:SortField
          */
         sort?: Array<string>;
     };
@@ -1381,7 +1376,7 @@ export type GetOrderEarningsByIdData = {
         /**
          * This header identifies the seller's eBay marketplace.<br><br>See <a href="/develop/api/sell/request_headers#marketplace-id-values " target="_blank ">Request Headers</a> for the marketplace ID values.<br><br><span class="tablenote"><b>Note:</b> If a marketplace ID value is not provided, the default value of <code>EBAY_US</code> is used.</span>
          */
-        'X-EBAY-C-MARKETPLACE-ID': MarketplaceIdEnum;
+        'X-EBAY-C-MARKETPLACE-ID': string;
     };
     path: {
         /**
@@ -1433,7 +1428,7 @@ export type GetOrderEarningsSummaryData = {
         /**
          * This header identifies the seller's eBay marketplace.<br><br>See <a href="/develop/api/sell/request_headers#marketplace-id-values " target="_blank ">Request Headers</a> for the marketplace ID values.<br><br><span class="tablenote"><b>Note:</b> If a marketplace ID value is not provided, the default value of <code>EBAY_US</code> is used.</span>
          */
-        'X-EBAY-C-MARKETPLACE-ID': MarketplaceIdEnum;
+        'X-EBAY-C-MARKETPLACE-ID': string;
     };
     path?: never;
     query?: {
@@ -1479,18 +1474,18 @@ export type GetPayoutData = {
     body?: never;
     headers: {
         /**
-         * This header identifies the seller's eBay marketplace.<br><br>See <a href="/develop/api/sell/request_headers#marketplace-id-values" target="_blank ">Request Headers</a> for the marketplace ID values.<br><br><span class="tablenote"><b>Note:</b> If a marketplace ID value is not provided, the default value of <code>EBAY_US</code> is used.</span>
+         * This header identifies the seller's eBay marketplace.<br><br>See <a href="/develop/api/sell/request_headers#marketplace-id-values" target="_blank">Request Headers</a> for the marketplace ID values.<br><br><span class="tablenote"><b>Note:</b> If a marketplace ID value is not provided, the default value of <code>EBAY_US</code> is used.</span>
          */
         'X-EBAY-C-MARKETPLACE-ID': string;
     };
     path: {
         /**
-         * This path parameter is used to specify the unique identifier of the payout being retrieved. <br><br>Use the <a href="/develop/api/sell/finances_api#sell-finances_api-payout-getpayouts">getPayouts</a> method to retrieve payout IDs, or check Seller Hub to get the payout ID.
+         * This path parameter is used to specify the unique identifier of the payout being retrieved.<br><br>Use the <a href="/develop/api/sell/finances_api#sell-finances_api-payout-getpayouts">getPayouts</a> method to retrieve payout IDs, or check Seller Hub to get the payout ID.
          */
-        payout_Id: string;
+        payout_id: string;
     };
     query?: never;
-    url: '/payout/{payout_Id}';
+    url: '/payout/{payout_id}';
 };
 
 export type GetPayoutErrors = {
@@ -1510,7 +1505,7 @@ export type GetPayoutErrors = {
 
 export type GetPayoutResponses = {
     /**
-     * Success
+     * OK
      */
     200: Payout;
 };
@@ -1523,7 +1518,7 @@ export type GetPayoutsData = {
         /**
          * This header identifies the seller's eBay marketplace.<br><br>See <a href="/develop/api/sell/request_headers#marketplace-id-values" target="_blank ">Request Headers</a> for the marketplace ID values.<br><br><span class="tablenote"><b>Note:</b> If a marketplace ID value is not provided, the default value of <code>EBAY_US</code> is used.</span>
          */
-        'X-EBAY-C-MARKETPLACE-ID': MarketplaceIdEnum;
+        'X-EBAY-C-MARKETPLACE-ID': string;
     };
     path?: never;
     query?: {
@@ -1587,7 +1582,7 @@ export type GetPayoutSummaryData = {
         /**
          * This header identifies the seller's eBay marketplace.<br><br>See <a href="/develop/api/sell/request_headers#marketplace-id-values" target="_blank ">Request Headers</a> for the marketplace ID values.<br><br><span class="tablenote"><b>Note:</b> If a marketplace ID value is not provided, the default value of <code>EBAY_US</code> is used.</span>
          */
-        'X-EBAY-C-MARKETPLACE-ID': MarketplaceIdEnum;
+        'X-EBAY-C-MARKETPLACE-ID': string;
     };
     path?: never;
     query?: {
@@ -1635,7 +1630,7 @@ export type GetSellerFundsSummaryData = {
         /**
          * This header identifies the seller's eBay marketplace.<br><br>See <a href="/develop/api/sell/request_headers#marketplace-id-values" target="_blank ">Request Headers</a> for the marketplace ID values.<br><br><span class="tablenote"><b>Note:</b> If a marketplace ID value is not provided, the default value of <code>EBAY_US</code> is used.</span>
          */
-        'X-EBAY-C-MARKETPLACE-ID': MarketplaceIdEnum;
+        'X-EBAY-C-MARKETPLACE-ID': string;
     };
     path?: never;
     query?: never;
@@ -1678,7 +1673,7 @@ export type GetTransactionsData = {
         /**
          * This header identifies the seller's eBay marketplace.<br><br>See <a href="/develop/api/sell/request_headers#marketplace-id-values" target="_blank ">Request Headers</a> for the marketplace ID values.<br><br><span class="tablenote"><b>Note:</b> If a marketplace ID value is not provided, the default value of <code>EBAY_US</code> is used.</span>
          */
-        'X-EBAY-C-MARKETPLACE-ID': MarketplaceIdEnum;
+        'X-EBAY-C-MARKETPLACE-ID': string;
     };
     path?: never;
     query?: {
@@ -1695,7 +1690,7 @@ export type GetTransactionsData = {
          */
         filter?: Array<string>;
         /**
-         * By default, monetary transactions that match the input criteria are sorted in descending order according to the transaction date (i.e, most recent transactions returned first).<br><br>To view transactions in ascending order instead (i.e., oldest transactions first), you would include the <b>sort</b> query parameter and set its value to <code>transactionDate</code>. Below is the proper syntax to use if filtering by a transaction date range in ascending order:<br><br><code>https://apiz.ebay.com/sell/finances/v1/transaction?filter=transactionDate:[2023-10-01T00:00:01.000Z..2023-10-12T00:00:01.000Z]&sort=transactionDate</code><br><br>Transactions can only be sorted according to transaction date.
+         * By default, monetary transactions that match the input criteria are sorted in descending order according to the transaction date (i.e., most recent transactions returned first).<br><br>To view transactions in ascending order instead (i.e., oldest transactions first), you would include the <b>sort</b> query parameter and set its value to <code>transactionDate</code>. Below is the proper syntax to use if filtering by a transaction date range in ascending order:<br><br><code>https://apiz.ebay.com/sell/finances/v1/transaction?filter=transactionDate:[2023-10-01T00:00:01.000Z..2023-10-12T00:00:01.000Z]&sort=transactionDate</code><br><br>Transactions can only be sorted according to transaction date.
          */
         sort?: Array<string>;
     };
@@ -1742,7 +1737,7 @@ export type GetTransactionSummaryData = {
         /**
          * This header identifies the seller's eBay marketplace.<br><br>See <a href="/develop/api/sell/request_headers#marketplace-id-values" target="_blank ">Request Headers</a> for the marketplace ID values.<br><br><span class="tablenote"><b>Note:</b> If a marketplace ID value is not provided, the default value of <code>EBAY_US</code> is used.</span>
          */
-        'X-EBAY-C-MARKETPLACE-ID': MarketplaceIdEnum;
+        'X-EBAY-C-MARKETPLACE-ID': string;
     };
     path?: never;
     query: {
@@ -1788,7 +1783,7 @@ export type GetTransferData = {
     body?: never;
     headers: {
         /**
-         * This header identifies the seller's eBay marketplace.<br><br>See <a href="/develop/api/sell/request_headers#marketplace-id-values" target="_blank ">Request Headers</a> for the marketplace ID values.<br><br><span class="tablenote"><b>Note:</b> If a marketplace ID value is not provided, the default value of <code>EBAY_US</code> is used.</span>
+         * This header identifies the seller's eBay marketplace.<br><br>See <a href="/develop/api/sell/request_headers#marketplace-id-values" target="_blank">Request Headers</a> for the marketplace ID values.<br><br><span class="tablenote"><b>Note:</b> If a marketplace ID value is not provided, the default value of <code>EBAY_US</code> is used.</span>
          */
         'X-EBAY-C-MARKETPLACE-ID': string;
     };
@@ -1796,10 +1791,10 @@ export type GetTransferData = {
         /**
          * This path parameter is used to specify the unique identifier of the <code>TRANSFER</code> transaction type you wish to retrieve.<br><br>Use the <a href="/develop/api/sell/finances_api#sell-finances_api-transaction-gettransactions">getTransactions</a> method to retrieve this value by setting the <b>transactionType</b> filter to <code>TRANSFER</code>. The <b>transfer_id</b> value will then be returned in the <b>transaction_id</b> field of the response.
          */
-        transfer_Id: string;
+        transfer_id: string;
     };
     query?: never;
-    url: '/transfer/{transfer_Id}';
+    url: '/transfer/{transfer_id}';
 };
 
 export type GetTransferErrors = {
@@ -1819,7 +1814,7 @@ export type GetTransferErrors = {
 
 export type GetTransferResponses = {
     /**
-     * Success.
+     * OK
      */
     200: Transfer;
 };
@@ -1875,99 +1870,3 @@ export type GetBillingActivitiesResponses = {
 };
 
 export type GetBillingActivitiesResponse = GetBillingActivitiesResponses[keyof GetBillingActivitiesResponses];
-
-export type GetPayout2Data = {
-    body?: never;
-    headers: {
-        /**
-         * This header identifies the seller's eBay marketplace.<br><br>See <a href="/develop/api/sell/request_headers#marketplace-id-values" target="_blank">Request Headers</a> for the marketplace ID values.<br><br><span class="tablenote"><b>Note:</b> If a marketplace ID value is not provided, the default value of <code>EBAY_US</code> is used.</span>
-         */
-        'X-EBAY-C-MARKETPLACE-ID': MarketplaceIdEnum;
-    };
-    path: {
-        /**
-         * This path parameter is used to specify the unique identifier of the payout being retrieved.<br><br>Use the <a href="/develop/api/sell/finances_api#sell-finances_api-payout-getpayouts">getPayouts</a> method to retrieve payout IDs, or check Seller Hub to get the payout ID.
-         */
-        payout_id: string;
-    };
-    query?: never;
-    url: '/payout/{payout_id}';
-};
-
-export type GetPayout2Errors = {
-    /**
-     * Unauthorized
-     */
-    401: Error;
-    /**
-     * Forbidden
-     */
-    403: Error;
-    /**
-     * Not found
-     */
-    404: Error;
-    /**
-     * Internal Server Error
-     */
-    500: Error;
-};
-
-export type GetPayout2Error = GetPayout2Errors[keyof GetPayout2Errors];
-
-export type GetPayout2Responses = {
-    /**
-     * Success
-     */
-    200: Payout;
-};
-
-export type GetPayout2Response = GetPayout2Responses[keyof GetPayout2Responses];
-
-export type GetTransfer2Data = {
-    body?: never;
-    headers: {
-        /**
-         * This header identifies the seller's eBay marketplace.<br><br>See <a href="/develop/api/sell/request_headers#marketplace-id-values" target="_blank">Request Headers</a> for the marketplace ID values.<br><br><span class="tablenote"><b>Note:</b> If a marketplace ID value is not provided, the default value of <code>EBAY_US</code> is used.</span>
-         */
-        'X-EBAY-C-MARKETPLACE-ID': MarketplaceIdEnum;
-    };
-    path: {
-        /**
-         * This path parameter is used to specify the unique identifier of the <code>TRANSFER</code> transaction type you wish to retrieve.<br><br>Use the <a href="/develop/api/sell/finances_api#sell-finances_api-transaction-gettransactions">getTransactions</a> method to retrieve this value by setting the <b>transactionType</b> filter to <code>TRANSFER</code>. The <b>transfer_id</b> value will then be returned in the <b>transaction_id</b> field of the response.
-         */
-        transfer_id: string;
-    };
-    query?: never;
-    url: '/transfer/{transfer_id}';
-};
-
-export type GetTransfer2Errors = {
-    /**
-     * Unauthorized
-     */
-    401: Error;
-    /**
-     * Forbidden
-     */
-    403: Error;
-    /**
-     * Not found
-     */
-    404: Error;
-    /**
-     * Internal Server Error
-     */
-    500: Error;
-};
-
-export type GetTransfer2Error = GetTransfer2Errors[keyof GetTransfer2Errors];
-
-export type GetTransfer2Responses = {
-    /**
-     * Success
-     */
-    200: Transfer;
-};
-
-export type GetTransfer2Response = GetTransfer2Responses[keyof GetTransfer2Responses];
